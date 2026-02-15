@@ -193,8 +193,8 @@
 // }
 import React from 'react';
 
-const page = () => {
+const Services = () => {
   return <div>SERVICE</div>;
 };
 
-export default page;
+export default Services;
