@@ -65,28 +65,28 @@ export default function Home() {
         </div>
 
         {/* Content over video */}
-        <div className="relative z-10 flex items-center justify-center h-full px-8">
-          <div className="text-center text-white max-w-5xl space-y-10">
+        <div className="relative z-10 flex items-center justify-center h-full px-4 sm:px-6 md:px-8">
+          <div className="text-center text-white max-w-5xl space-y-6 sm:space-y-8 md:space-y-10">
             {/* Main Heading */}
-            <div className="space-y-6">
-              <p className="text-3xl md:text-4xl font-light tracking-wide leading-relaxed animate-slideUp">
+            <div className="space-y-3 sm:space-y-4 md:space-y-6">
+              <p className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light tracking-wide leading-relaxed animate-slideUp">
                 Finely curated essentials for your home
               </p>
-              <p className="text-xl md:text-2xl font-light tracking-wide italic opacity-90 animate-slideUp animate-delay-200">
+              <p className="text-lg sm:text-xl md:text-2xl font-light tracking-wide italic opacity-90 animate-slideUp animate-delay-200">
                 Modern elegance in every detail
               </p>
             </div>
 
             {/* Divider */}
-            <div className="w-32 h-px bg-white/60 mx-auto animate-scaleIn animate-delay-400"></div>
+            <div className="w-24 sm:w-32 h-px bg-white/60 mx-auto animate-scaleIn animate-delay-400"></div>
 
             {/* Description */}
-            <p className="text-lg md:text-xl font-light tracking-wider opacity-95 leading-relaxed animate-slideUp animate-delay-600">
+            <p className="text-base sm:text-lg md:text-xl font-light tracking-wider opacity-95 leading-relaxed animate-slideUp animate-delay-600 px-4">
               A touch of luxury in everything we create
             </p>
 
             {/* CTA Button */}
-            <div className="pt-6 animate-slideUp animate-delay-800">
+            <div className="pt-4 sm:pt-6 animate-slideUp animate-delay-800">
               <PrimaryButton to="/Portfolio">Explore Collection</PrimaryButton>
             </div>
           </div>

@@ -4,7 +4,7 @@ import Image from 'next/image';
 export default function Intro() {
   return (
     <section
-      className="w-full pt-20 md:pt-28 pb-8 md:pb-10 px-8 relative overflow-hidden"
+      className="w-full pt-12 sm:pt-16 md:pt-20 lg:pt-28 pb-6 sm:pb-8 md:pb-10 px-4 sm:px-6 md:px-8 relative overflow-hidden"
       style={{ backgroundColor: '#F6F3EF' }}
     >
       {/* Background Mandala Pattern - Center */}
