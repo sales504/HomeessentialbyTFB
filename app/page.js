@@ -87,7 +87,7 @@ export default function Home() {
 
             {/* CTA Button */}
             <div className="pt-4 sm:pt-6 animate-slideUp animate-delay-800">
-              <PrimaryButton to="/Portfolio">Explore Collection</PrimaryButton>
+              <PrimaryButton to="/portfolio">Explore Collection</PrimaryButton>
             </div>
           </div>
         </div>

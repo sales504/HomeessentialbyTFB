@@ -76,7 +76,7 @@ export default function Footer() {
             <ul className="space-y-1.5">
               <li>
                 <Link
-                  href="/About"
+                  href="/about"
                   className="font-[SourceSansPro] text-sm transition-opacity duration-300 hover:opacity-70"
                   style={{ color: '#1E1E1E' }}
                 >
@@ -85,7 +85,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/Portfolio"
+                  href="/portfolio"
                   className="font-[SourceSansPro] text-sm transition-opacity duration-300 hover:opacity-70"
                   style={{ color: '#1E1E1E' }}
                 >
@@ -94,7 +94,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/Services"
+                  href="/services"
                   className="font-[SourceSansPro] text-sm transition-opacity duration-300 hover:opacity-70"
                   style={{ color: '#1E1E1E' }}
                 >
@@ -103,7 +103,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/Contact"
+                  href="/contact"
                   className="font-[SourceSansPro] text-sm transition-opacity duration-300 hover:opacity-70"
                   style={{ color: '#1E1E1E' }}
                 >

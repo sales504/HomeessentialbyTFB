@@ -159,7 +159,7 @@ export default function Portfolio() {
           </p>
           <div className="pt-2 sm:pt-4">
             <Link
-              href="/Contact"
+              href="/contact"
               className="inline-block px-8 sm:px-12 py-3 sm:py-4 font-americana uppercase text-sm sm:text-base tracking-wider transition-all duration-300 hover:opacity-80"
               style={{
                 backgroundColor: '#8B5A2B',

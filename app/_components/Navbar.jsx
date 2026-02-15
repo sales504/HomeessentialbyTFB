@@ -27,14 +27,14 @@ export default function Navbar() {
         {/* Left Side - About, Portfolio - Desktop Only */}
         <div className="hidden lg:flex gap-6 xl:gap-8 flex-1">
           <Link
-            href="/About"
+            href="/about"
             className="font-americana uppercase text-xs xl:text-sm tracking-wider hover:opacity-70 transition-opacity"
             style={{ color: '#8B5A2B' }}
           >
             About
           </Link>
           <Link
-            href="/Portfolio"
+            href="/portfolio"
             className="font-americana uppercase text-xs xl:text-sm tracking-wider hover:opacity-70 transition-opacity"
             style={{ color: '#8B5A2B' }}
           >
@@ -70,14 +70,14 @@ export default function Navbar() {
         {/* Right Side - Services, Contact - Desktop Only */}
         <div className="hidden lg:flex gap-6 xl:gap-8 flex-1 justify-end">
           <Link
-            href="/Services"
+            href="/services"
             className="font-americana uppercase text-xs xl:text-sm tracking-wider hover:opacity-70 transition-opacity"
             style={{ color: '#8B5A2B' }}
           >
             Services
           </Link>
           <Link
-            href="/Contact"
+            href="/contact"
             className="font-americana uppercase text-xs xl:text-sm tracking-wider hover:opacity-70 transition-opacity"
             style={{ color: '#8B5A2B' }}
           >
@@ -97,7 +97,7 @@ export default function Navbar() {
         >
           <div className="flex flex-col gap-4 items-center">
             <Link
-              href="/About"
+              href="/about"
               onClick={() => setMobileMenuOpen(false)}
               className="font-americana uppercase text-base tracking-wider hover:opacity-70 transition-opacity w-full text-center py-2"
               style={{ color: '#8B5A2B' }}
@@ -105,7 +105,7 @@ export default function Navbar() {
               About
             </Link>
             <Link
-              href="/Portfolio"
+              href="/portfolio"
               onClick={() => setMobileMenuOpen(false)}
               className="font-americana uppercase text-base tracking-wider hover:opacity-70 transition-opacity w-full text-center py-2"
               style={{ color: '#8B5A2B' }}
@@ -113,7 +113,7 @@ export default function Navbar() {
               Portfolio
             </Link>
             <Link
-              href="/Services"
+              href="/services"
               onClick={() => setMobileMenuOpen(false)}
               className="font-americana uppercase text-base tracking-wider hover:opacity-70 transition-opacity w-full text-center py-2"
               style={{ color: '#8B5A2B' }}
@@ -121,7 +121,7 @@ export default function Navbar() {
               Services
             </Link>
             <Link
-              href="/Contact"
+              href="/contact"
               onClick={() => setMobileMenuOpen(false)}
               className="font-americana uppercase text-base tracking-wider hover:opacity-70 transition-opacity w-full text-center py-2"
               style={{ color: '#8B5A2B' }}

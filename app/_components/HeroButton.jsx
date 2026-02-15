@@ -3,7 +3,7 @@
 export default function HeroButton() {
   return (
     <a
-      href="/Portfolio"
+      href="/portfolio"
       className="inline-block px-12 py-4 text-white uppercase tracking-[0.2em] text-sm font-light transition-all duration-300"
       style={{
         border: '2px solid #8B5A2B',
