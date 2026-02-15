@@ -1,0 +1,13 @@
+<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Elegant leaf/botanical motif -->
+  <path d="M40 10 Q50 20 55 35 Q58 45 55 55 Q50 65 40 70 Q30 65 25 55 Q22 45 25 35 Q30 20 40 10Z" 
+        fill="#8B5A2B" opacity="0.8"/>
+  <path d="M40 15 Q48 23 52 35 Q54 43 52 52 Q48 60 40 65" 
+        stroke="#C2A56B" stroke-width="1" fill="none"/>
+  <path d="M40 25 L45 35" stroke="#C2A56B" stroke-width="0.8"/>
+  <path d="M40 25 L35 35" stroke="#C2A56B" stroke-width="0.8"/>
+  <path d="M40 35 L45 45" stroke="#C2A56B" stroke-width="0.8"/>
+  <path d="M40 35 L35 45" stroke="#C2A56B" stroke-width="0.8"/>
+  <path d="M40 45 L45 55" stroke="#C2A56B" stroke-width="0.8"/>
+  <path d="M40 45 L35 55" stroke="#C2A56B" stroke-width="0.8"/>
+</svg>

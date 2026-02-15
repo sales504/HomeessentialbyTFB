@@ -1,0 +1,16 @@
+<svg width="200" height="60" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Elegant ornamental divider with symmetrical flourishes -->
+  <path d="M100 30 Q90 20 80 25 Q70 30 60 25 Q50 20 40 25 Q30 30 20 28" 
+        stroke="#8B5A2B" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path d="M100 30 Q110 20 120 25 Q130 30 140 25 Q150 20 160 25 Q170 30 180 28" 
+        stroke="#8B5A2B" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <circle cx="100" cy="30" r="4" fill="#8B5A2B"/>
+  <circle cx="100" cy="30" r="2" fill="#C2A56B"/>
+  <!-- Decorative dots -->
+  <circle cx="40" cy="25" r="1.5" fill="#8B5A2B"/>
+  <circle cx="60" cy="25" r="1.5" fill="#8B5A2B"/>
+  <circle cx="80" cy="25" r="1.5" fill="#8B5A2B"/>
+  <circle cx="120" cy="25" r="1.5" fill="#8B5A2B"/>
+  <circle cx="140" cy="25" r="1.5" fill="#8B5A2B"/>
+  <circle cx="160" cy="25" r="1.5" fill="#8B5A2B"/>
+</svg>

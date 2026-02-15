@@ -1,0 +1,18 @@
+<svg width="120" height="80" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Thread or textile strand design -->
+  <path d="M10 40 Q30 20 50 40 T90 40 T110 40" stroke="#8B5A2B" stroke-width="2" fill="none" opacity="0.4"/>
+  <path d="M10 45 Q30 65 50 45 T90 45 T110 45" stroke="#8B5A2B" stroke-width="2" fill="none" opacity="0.4"/>
+  
+  <!-- Weaving intersections -->
+  <circle cx="30" cy="40" r="3" fill="#C2A56B"/>
+  <circle cx="50" cy="40" r="3" fill="#C2A56B"/>
+  <circle cx="70" cy="40" r="3" fill="#C2A56B"/>
+  <circle cx="90" cy="40" r="3" fill="#C2A56B"/>
+  
+  <!-- Small decorative dots -->
+  <circle cx="20" cy="30" r="1.5" fill="#8B5A2B"/>
+  <circle cx="40" cy="50" r="1.5" fill="#8B5A2B"/>
+  <circle cx="60" cy="30" r="1.5" fill="#8B5A2B"/>
+  <circle cx="80" cy="50" r="1.5" fill="#8B5A2B"/>
+  <circle cx="100" cy="30" r="1.5" fill="#8B5A2B"/>
+</svg>
