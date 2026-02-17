@@ -85,7 +85,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/portfolio"
+                  href="/collections"
                   className="font-[SourceSansPro] text-sm transition-opacity duration-300 hover:opacity-70"
                   style={{ color: '#1E1E1E' }}
                 >
@@ -127,7 +127,9 @@ export default function Footer() {
             >
               <li>Bedsheets</li>
               <li>Cushions</li>
-              <li>Table Runners</li>
+              <li>Table linen</li>
+              <li>Kitchen linen</li>
+              <li>Bed linen</li>
               <li>Towels</li>
               <li>Blankets</li>
             </ul>
@@ -147,7 +149,7 @@ export default function Footer() {
             >
               <li>Panipat, India</li>
               <li>Email: info@tfb.com</li>
-              <li>Phone: +91 XXX XXX XXXX</li>
+              <li>Phone: +91 9812080444</li>
             </ul>
           </div>
         </div>

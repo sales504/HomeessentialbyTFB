@@ -1,47 +1,43 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { FaPlus } from 'react-icons/fa';
+import CTA from './_components/CTA';
 
-export default function Portfolio() {
+export default function Collections() {
   const collections = [
     {
       id: 1,
       title: 'Luxury Bedsheets',
-      description: 'Premium quality bedding for ultimate comfort',
       image:
         'https://d33609liqwio9r.cloudfront.net/2026-02-15T14:04:28.841Z-bedsheet.jpg',
     },
     {
       id: 2,
       title: 'Premium Cushions',
-      description: 'Elegant cushions to elevate your interiors',
       image:
         'https://d33609liqwio9r.cloudfront.net/2026-02-15T13:46:19.107Z-elegant-modern-room-with-cozy-sofa-design-generated-by-ai.jpg',
     },
     {
       id: 3,
       title: 'Table Runners',
-      description: 'Sophisticated table decor for every occasion',
       image:
         'https://d33609liqwio9r.cloudfront.net/2026-02-15T13:44:34.848Z-top-view-dining-tables-without-food.jpg',
     },
     {
       id: 4,
       title: 'Soft Towels',
-      description: 'Plush towels for spa-like luxury at home',
       image:
         'https://d33609liqwio9r.cloudfront.net/2026-02-15T13:58:17.909Z-super-soft-black-towels-generative-ai_819793-20.jpg',
     },
     {
       id: 5,
       title: 'Decorative Rugs',
-      description: 'Handcrafted rugs that define your space',
       image:
         'https://d33609liqwio9r.cloudfront.net/2026-02-15T14:04:28.841Z-bedsheet.jpg',
     },
     {
       id: 6,
       title: 'Curtains & Drapes',
-      description: 'Window treatments that frame your view perfectly',
       image:
         'https://d33609liqwio9r.cloudfront.net/2026-02-15T13:46:19.107Z-elegant-modern-room-with-cozy-sofa-design-generated-by-ai.jpg',
     },
@@ -50,7 +46,7 @@ export default function Portfolio() {
   return (
     <div className="w-full" style={{ backgroundColor: '#F6F3EF' }}>
       {/* Hero Section */}
-      <section className="relative w-full h-[40vh] sm:h-[50vh] overflow-hidden">
+      <section className="relative w-full h-[20vh] sm:h-[30vh] md:h-[40vh] overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
@@ -60,7 +56,10 @@ export default function Portfolio() {
         ></div>
         <div
           className="absolute inset-0"
-          style={{ backgroundColor: 'rgba(139, 90, 43, 0.7)' }}
+          style={{
+            background:
+              'linear-gradient(to right, rgba(139, 90, 43, 0.95) 0%, rgba(139, 90, 43, 0.85) 50%, rgba(139, 90, 43, 0.3) 100%)',
+          }}
         ></div>
         <div className="relative z-10 flex items-center justify-center h-full px-4 sm:px-6 md:px-8">
           <div className="text-center space-y-3 sm:space-y-4">
@@ -77,13 +76,22 @@ export default function Portfolio() {
       {/* Collections Grid */}
       <section className="w-full py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 md:px-8 lg:px-16">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-8 sm:mb-12 md:mb-16">
+          <div className="text-center mb-8 sm:mb-12 md:mb-16 relative">
             <h2
-              className="font-americana text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-wide mb-4 sm:mb-6"
+              className="font-americana text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-wide mb-4"
               style={{ color: '#8B5A2B' }}
             >
               Featured Collections
             </h2>
+            <Link
+              href="/login"
+              className="absolute top-0 right-0 flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full transition-all duration-300 hover:scale-110 group"
+              style={{ backgroundColor: '#8B5A2B' }}
+              title="Add new collection"
+            >
+              <FaPlus className="text-white text-sm sm:text-base md:text-lg group-hover:rotate-90 transition-transform duration-300" />
+            </Link>
+            <div className="w-20 h-1 bg-[#8B5A2B] mx-auto mb-4 sm:mb-6"></div>
             <p
               className="font-[SourceSansPro] text-base sm:text-lg md:text-xl leading-relaxed max-w-3xl mx-auto"
               style={{ color: '#1E1E1E' }}
@@ -125,12 +133,6 @@ export default function Portfolio() {
                   >
                     {item.title}
                   </h3>
-                  <p
-                    className="font-[SourceSansPro] text-sm sm:text-base leading-relaxed"
-                    style={{ color: '#1E1E1E' }}
-                  >
-                    {item.description}
-                  </p>
                 </div>
               </div>
             ))}
@@ -139,38 +141,7 @@ export default function Portfolio() {
       </section>
 
       {/* CTA Section */}
-      <section
-        className="w-full py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 md:px-8 text-center"
-        style={{ backgroundColor: '#E8E2D9' }}
-      >
-        <div className="max-w-3xl mx-auto space-y-4 sm:space-y-6">
-          <h2
-            className="font-americana text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-wide"
-            style={{ color: '#8B5A2B' }}
-          >
-            Can't Find What You're Looking For?
-          </h2>
-          <p
-            className="font-[SourceSansPro] text-base sm:text-lg md:text-xl leading-relaxed"
-            style={{ color: '#1E1E1E' }}
-          >
-            We offer custom solutions tailored to your specific needs. Get in
-            touch with us today.
-          </p>
-          <div className="pt-2 sm:pt-4">
-            <Link
-              href="/contact"
-              className="inline-block px-8 sm:px-12 py-3 sm:py-4 font-americana uppercase text-sm sm:text-base tracking-wider transition-all duration-300 hover:opacity-80"
-              style={{
-                backgroundColor: '#8B5A2B',
-                color: '#F6F3EF',
-              }}
-            >
-              Contact Us
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CTA />
     </div>
   );
 }

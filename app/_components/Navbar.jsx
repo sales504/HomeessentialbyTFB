@@ -10,127 +10,143 @@ export default function Navbar() {
 
   return (
     <nav
-      className="w-full py-3 px-4 md:px-8 relative z-50"
-      style={{ borderBottom: '1px solid #E8E2D9', backgroundColor: '#F6F3EF' }}
+      className="w-full py-4 px-6 md:px-10 lg:px-12 relative z-50 shadow-sm"
+      style={{
+        borderBottom: '2px solid #E8E2D9',
+        backgroundColor: '#F6F3EF',
+        backdropFilter: 'blur(10px)',
+      }}
     >
-      <div className="max-w-8xl mx-auto flex items-center justify-between">
-        {/* Mobile Menu Toggle */}
+      <div className="max-w-7xl mx-auto flex items-center justify-between">
+        {/* Left Side - Logo */}
+        <div className="flex items-center gap-3">
+          <Link href="/" className="flex items-center gap-3 group">
+            <div className="relative">
+              <Image
+                src="/Logo-tfb.png"
+                alt="The Furnishing Boutique"
+                width={55}
+                height={55}
+                className="object-contain transition-transform duration-300 group-hover:scale-105 md:w-[65px] md:h-[65px]"
+              />
+            </div>
+            <div className="hidden sm:flex flex-col">
+              <span
+                className="font-americana uppercase text-sm md:text-base tracking-wide font-semibold"
+                style={{ color: '#8B5A2B' }}
+              >
+                The Furnishing Boutique
+              </span>
+              <span
+                className="font-americana text-[10px] md:text-xs tracking-widest opacity-80"
+                style={{ color: '#8B5A2B' }}
+              >
+                Home Essentials
+              </span>
+            </div>
+          </Link>
+        </div>
+
+        {/* Right Side - Navigation Links (Desktop) */}
+        <div className="hidden lg:flex items-center gap-8 xl:gap-10">
+          <Link
+            href="/about"
+            className="relative font-americana uppercase text-sm tracking-wider font-medium transition-all duration-300 hover:scale-105 group"
+            style={{ color: '#8B5A2B' }}
+          >
+            About
+            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-current transition-all duration-300 group-hover:w-full" />
+          </Link>
+          <Link
+            href="/collections"
+            className="relative font-americana uppercase text-sm tracking-wider font-medium transition-all duration-300 hover:scale-105 group"
+            style={{ color: '#8B5A2B' }}
+          >
+            Collections
+            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-current transition-all duration-300 group-hover:w-full" />
+          </Link>
+          <Link
+            href="/services"
+            className="relative font-americana uppercase text-sm tracking-wider font-medium transition-all duration-300 hover:scale-105 group"
+            style={{ color: '#8B5A2B' }}
+          >
+            Services
+            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-current transition-all duration-300 group-hover:w-full" />
+          </Link>
+          <Link
+            href="/contact"
+            className="px-6 py-2.5 rounded-full font-americana uppercase text-sm tracking-wider font-medium transition-all duration-300 hover:scale-105 hover:shadow-md"
+            style={{
+              color: '#F6F3EF',
+              backgroundColor: '#8B5A2B',
+              border: '2px solid #8B5A2B',
+            }}
+          >
+            Contact
+          </Link>
+        </div>
+
+        {/* Mobile Menu Toggle - RIGHT SIDE */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden text-2xl transition-opacity hover:opacity-70"
+          className="lg:hidden text-2xl p-2 rounded-lg transition-all duration-300 hover:bg-opacity-10 hover:bg-[#8B5A2B]"
           style={{ color: '#8B5A2B' }}
           aria-label="Toggle menu"
         >
           {mobileMenuOpen ? <FaTimes /> : <FaBars />}
         </button>
+      </div>
 
-        {/* Left Side - About, Portfolio - Desktop Only */}
-        <div className="hidden lg:flex gap-6 xl:gap-8 flex-1">
+      {/* Mobile Menu */}
+      <div
+        className={`lg:hidden absolute top-full left-0 right-0 transition-all duration-300 ${
+          mobileMenuOpen
+            ? 'opacity-100 translate-y-0 pointer-events-auto'
+            : 'opacity-0 -translate-y-2 pointer-events-none'
+        }`}
+        style={{
+          backgroundColor: '#F6F3EF',
+          boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)',
+        }}
+      >
+        <div className="flex flex-col py-4 px-6 gap-1">
           <Link
             href="/about"
-            className="font-americana uppercase text-xs xl:text-sm tracking-wider hover:opacity-70 transition-opacity"
+            onClick={() => setMobileMenuOpen(false)}
+            className="font-americana uppercase text-sm tracking-wider font-medium py-3 px-4 rounded-lg transition-all duration-300 hover:bg-opacity-10 hover:bg-[#8B5A2B] hover:pl-6"
             style={{ color: '#8B5A2B' }}
           >
             About
           </Link>
           <Link
-            href="/portfolio"
-            className="font-americana uppercase text-xs xl:text-sm tracking-wider hover:opacity-70 transition-opacity"
+            href="/collections"
+            onClick={() => setMobileMenuOpen(false)}
+            className="font-americana uppercase text-sm tracking-wider font-medium py-3 px-4 rounded-lg transition-all duration-300 hover:bg-opacity-10 hover:bg-[#8B5A2B] hover:pl-6"
             style={{ color: '#8B5A2B' }}
           >
-            Portfolio
+            Collections
           </Link>
-        </div>
-
-        {/* Center - Logo */}
-        <div className="flex-1 lg:flex-initial flex items-center flex-col justify-center gap-0.5">
-          <Link href="/" className="flex flex-col items-center gap-0">
-            <Image
-              src="/Logo-tfb.png"
-              alt="The Furnishing Boutique"
-              width={50}
-              height={50}
-              className="object-contain md:w-[60px] md:h-[60px]"
-            />
-            <span
-              className="font-americana uppercase text-[9px] md:text-xs tracking-wider text-center"
-              style={{ color: '#8B5A2B' }}
-            >
-              The Furnishing Boutique
-            </span>
-            <span
-              className="font-americana text-[8px] md:text-xs tracking-wider hidden sm:block"
-              style={{ color: '#8B5A2B' }}
-            >
-              Home essentials
-            </span>
-          </Link>
-        </div>
-
-        {/* Right Side - Services, Contact - Desktop Only */}
-        <div className="hidden lg:flex gap-6 xl:gap-8 flex-1 justify-end">
           <Link
             href="/services"
-            className="font-americana uppercase text-xs xl:text-sm tracking-wider hover:opacity-70 transition-opacity"
+            onClick={() => setMobileMenuOpen(false)}
+            className="font-americana uppercase text-sm tracking-wider font-medium py-3 px-4 rounded-lg transition-all duration-300 hover:bg-opacity-10 hover:bg-[#8B5A2B] hover:pl-6"
             style={{ color: '#8B5A2B' }}
           >
             Services
           </Link>
           <Link
             href="/contact"
-            className="font-americana uppercase text-xs xl:text-sm tracking-wider hover:opacity-70 transition-opacity"
-            style={{ color: '#8B5A2B' }}
+            onClick={() => setMobileMenuOpen(false)}
+            className="font-americana uppercase text-sm tracking-wider font-medium py-3 px-4 mt-2 rounded-full text-center transition-all duration-300 hover:shadow-md"
+            style={{
+              color: '#F6F3EF',
+              backgroundColor: '#8B5A2B',
+            }}
           >
             Contact
           </Link>
         </div>
-
-        {/* Spacer for mobile */}
-        <div className="lg:hidden w-8"></div>
       </div>
-
-      {/* Mobile Menu */}
-      {mobileMenuOpen && (
-        <div
-          className="lg:hidden absolute top-full left-0 right-0 py-6 px-4 shadow-lg"
-          style={{ backgroundColor: '#F6F3EF' }}
-        >
-          <div className="flex flex-col gap-4 items-center">
-            <Link
-              href="/about"
-              onClick={() => setMobileMenuOpen(false)}
-              className="font-americana uppercase text-base tracking-wider hover:opacity-70 transition-opacity w-full text-center py-2"
-              style={{ color: '#8B5A2B' }}
-            >
-              About
-            </Link>
-            <Link
-              href="/portfolio"
-              onClick={() => setMobileMenuOpen(false)}
-              className="font-americana uppercase text-base tracking-wider hover:opacity-70 transition-opacity w-full text-center py-2"
-              style={{ color: '#8B5A2B' }}
-            >
-              Portfolio
-            </Link>
-            <Link
-              href="/services"
-              onClick={() => setMobileMenuOpen(false)}
-              className="font-americana uppercase text-base tracking-wider hover:opacity-70 transition-opacity w-full text-center py-2"
-              style={{ color: '#8B5A2B' }}
-            >
-              Services
-            </Link>
-            <Link
-              href="/contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="font-americana uppercase text-base tracking-wider hover:opacity-70 transition-opacity w-full text-center py-2"
-              style={{ color: '#8B5A2B' }}
-            >
-              Contact
-            </Link>
-          </div>
-        </div>
-      )}
     </nav>
   );
 }

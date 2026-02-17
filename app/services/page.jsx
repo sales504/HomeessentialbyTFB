@@ -1,200 +1,188 @@
-// import Image from 'next/image';
-// import PrimaryButton from '../_components/PrimaryButton';
-// import {
-//   FaCheckCircle,
-//   FaPaintBrush,
-//   FaTruck,
-//   FaHeadset,
-// } from 'react-icons/fa';
+import Image from 'next/image';
+import Link from 'next/link';
+import PrimaryButton from '../_components/PrimaryButton';
+import { FaPlus } from 'react-icons/fa';
+import Process from './_components/Process';
 
-// export default function Services() {
-//   const services = [
-//     {
-//       icon: FaPaintBrush,
-//       title: 'Custom Design',
-//       description:
-//         'Work with our designers to create bespoke pieces tailored to your unique style and space requirements.',
-//     },
-//     {
-//       icon: FaTruck,
-//       title: 'Delivery & Setup',
-//       description:
-//         'Reliable delivery and professional setup services to ensure your furnishings arrive safely and are installed perfectly.',
-//     },
-//     {
-//       icon: FaHeadset,
-//       title: 'Consultation',
-//       description:
-//         'Expert consultation services to help you choose the perfect pieces that complement your interior design vision.',
-//     },
-//     {
-//       icon: FaCheckCircle,
-//       title: 'Quality Assurance',
-//       description:
-//         'Every product undergoes rigorous quality checks to ensure you receive only the finest home furnishings.',
-//     },
-//   ];
+export default function Services() {
+  const products = [
+    {
+      id: 1,
+      title: 'Luxury Bedsheet Set',
+      description:
+        'Premium quality bedding with 800 thread count. Soft, durable, and available in elegant colors.',
+      image:
+        'https://d33609liqwio9r.cloudfront.net/2026-02-15T14:04:28.841Z-bedsheet.jpg',
+    },
+    {
+      id: 2,
+      title: 'Premium Cushion Collection',
+      description:
+        'Hand-crafted cushions with intricate embroidery. Perfect for adding a touch of elegance to any room.',
+      image:
+        'https://d33609liqwio9r.cloudfront.net/2026-02-15T13:46:19.107Z-elegant-modern-room-with-cozy-sofa-design-generated-by-ai.jpg',
+    },
+    {
+      id: 3,
+      title: 'Elegant Table Runner',
+      description:
+        'Sophisticated table runners that enhance your dining experience with timeless elegance.',
+      image:
+        'https://d33609liqwio9r.cloudfront.net/2026-02-15T13:44:34.848Z-top-view-dining-tables-without-food.jpg',
+    },
+    {
+      id: 4,
+      title: 'Soft Towel Set',
+      description:
+        'Ultra-soft and highly absorbent towels made from premium cotton for ultimate comfort.',
+      image:
+        'https://d33609liqwio9r.cloudfront.net/2026-02-15T13:58:17.909Z-super-soft-black-towels-generative-ai_819793-20.jpg',
+    },
+    {
+      id: 5,
+      title: 'Designer Bedding Bundle',
+      description:
+        'Complete bedding set with matching pillowcases and duvet cover in luxurious fabrics.',
+      image:
+        'https://d33609liqwio9r.cloudfront.net/2026-02-15T14:04:28.841Z-bedsheet.jpg',
+    },
+    {
+      id: 6,
+      title: 'Decorative Throw Pillows',
+      description:
+        'Stylish throw pillows with modern patterns to complement your interior design.',
+      image:
+        'https://d33609liqwio9r.cloudfront.net/2026-02-15T13:46:19.107Z-elegant-modern-room-with-cozy-sofa-design-generated-by-ai.jpg',
+    },
+    {
+      id: 7,
+      title: 'Linen Table Cloth',
+      description:
+        'Natural linen tablecloth that brings rustic charm and sophistication to your dining table.',
+      image:
+        'https://d33609liqwio9r.cloudfront.net/2026-02-15T13:44:34.848Z-top-view-dining-tables-without-food.jpg',
+    },
+    {
+      id: 8,
+      title: 'Spa Towel Collection',
+      description:
+        'Hotel-quality towels that transform your bathroom into a luxurious spa retreat.',
+      image:
+        'https://d33609liqwio9r.cloudfront.net/2026-02-15T13:58:17.909Z-super-soft-black-towels-generative-ai_819793-20.jpg',
+    },
+    {
+      id: 9,
+      title: 'Egyptian Cotton Sheets',
+      description:
+        'Finest Egyptian cotton sheets offering unparalleled softness and breathability.',
+      image:
+        'https://d33609liqwio9r.cloudfront.net/2026-02-15T14:04:28.841Z-bedsheet.jpg',
+    },
+  ];
 
-//   return (
-//     <div className="w-full" style={{ backgroundColor: '#F6F3EF' }}>
-//       {/* Hero Section */}
-//       <section className="relative w-full h-[40vh] sm:h-[50vh] overflow-hidden">
-//         <div
-//           className="absolute inset-0 bg-cover bg-center"
-//           style={{
-//             backgroundImage:
-//               'url("https://d33609liqwio9r.cloudfront.net/2026-02-15T13:44:34.848Z-top-view-dining-tables-without-food.jpg")',
-//           }}
-//         ></div>
-//         <div
-//           className="absolute inset-0"
-//           style={{ backgroundColor: 'rgba(139, 90, 43, 0.7)' }}
-//         ></div>
-//         <div className="relative z-10 flex items-center justify-center h-full px-4 sm:px-6 md:px-8">
-//           <div className="text-center space-y-3 sm:space-y-4">
-//             <h1 className="font-americana text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl tracking-wider uppercase text-white">
-//               Our Services
-//             </h1>
-//             <p className="font-[SourceSansPro] text-base sm:text-lg md:text-xl lg:text-2xl text-white/90">
-//               Comprehensive solutions for your home furnishing needs
-//             </p>
-//           </div>
-//         </div>
-//       </section>
+  return (
+    <div className="w-full" style={{ backgroundColor: '#F6F3EF' }}>
+      <section className="relative w-full h-[30vh] sm:h-[40vh] overflow-hidden">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage:
+              'url("https://d33609liqwio9r.cloudfront.net/2026-02-15T13:46:19.107Z-elegant-modern-room-with-cozy-sofa-design-generated-by-ai.jpg")',
+          }}
+        ></div>
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(to right, rgba(139, 90, 43, 0.95) 0%, rgba(139, 90, 43, 0.85) 50%, rgba(139, 90, 43, 0.3) 100%)',
+          }}
+        ></div>
+        <div className="relative z-10 flex items-center justify-center h-full px-4 sm:px-6 md:px-8">
+          <h1 className="font-americana text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-wider uppercase text-white text-center">
+            Our Services
+          </h1>
+        </div>
+      </section>
+      {/* Products Grid Section */}
+      <section className="w-full py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 md:px-8 lg:px-16">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-8 sm:mb-12 md:mb-16 relative">
+            <h2
+              className="font-americana text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-wide mb-4"
+              style={{ color: '#8B5A2B' }}
+            >
+              Premium Products
+            </h2>
+            <Link
+              href="/admin/login"
+              className="absolute top-0 right-0 flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full transition-all duration-300 hover:scale-110 group"
+              style={{ backgroundColor: '#8B5A2B' }}
+              title="Add new product"
+            >
+              <FaPlus className="text-white text-sm sm:text-base md:text-lg group-hover:rotate-90 transition-transform duration-300" />
+            </Link>
+            <div className="w-20 h-1 bg-[#8B5A2B] mx-auto mb-4 sm:mb-6"></div>
+            <p
+              className="font-[SourceSansPro] text-base sm:text-lg md:text-xl leading-relaxed max-w-3xl mx-auto"
+              style={{ color: '#1E1E1E' }}
+            >
+              Each product is carefully selected to bring warmth, elegance, and
+              functionality to your home.
+            </p>
+          </div>
 
-//       {/* Services Grid */}
-//       <section className="w-full py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 md:px-8 lg:px-16">
-//         <div className="max-w-6xl mx-auto">
-//           <div className="text-center mb-8 sm:mb-12 md:mb-16">
-//             <h2
-//               className="font-americana text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-wide mb-4 sm:mb-6"
-//               style={{ color: '#8B5A2B' }}
-//             >
-//               What We Offer
-//             </h2>
-//             <p
-//               className="font-[SourceSansPro] text-base sm:text-lg md:text-xl leading-relaxed max-w-3xl mx-auto"
-//               style={{ color: '#1E1E1E' }}
-//             >
-//               From consultation to delivery, we provide end-to-end services to
-//               make your home furnishing experience seamless and enjoyable.
-//             </p>
-//           </div>
+          {/* Products Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 md:gap-10">
+            {products.map((product) => (
+              <div
+                key={product.id}
+                className="group relative overflow-hidden rounded-lg shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-[1.02]"
+                style={{ backgroundColor: '#FFFFFF' }}
+              >
+                {/* Image Container */}
+                <div className="relative aspect-square overflow-hidden">
+                  <Image
+                    src={product.image}
+                    alt={product.title}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                  {/* Hover Overlay */}
+                  <div
+                    className="absolute inset-0 opacity-0 group-hover:opacity-40 transition-opacity duration-500"
+                    style={{ backgroundColor: '#8B5A2B' }}
+                  ></div>
+                </div>
 
-//           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 md:gap-10">
-//             {services.map((service, index) => (
-//               <div
-//                 key={index}
-//                 className="p-6 sm:p-8 md:p-10 rounded-lg shadow-lg transition-transform duration-300 hover:scale-[1.02]"
-//                 style={{ backgroundColor: '#E8E2D9' }}
-//               >
-//                 <service.icon
-//                   className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 mb-4 sm:mb-6"
-//                   style={{ color: '#8B5A2B' }}
-//                 />
-//                 <h3
-//                   className="font-americana text-xl sm:text-2xl md:text-3xl mb-3 sm:mb-4"
-//                   style={{ color: '#8B5A2B' }}
-//                 >
-//                   {service.title}
-//                 </h3>
-//                 <p
-//                   className="font-[SourceSansPro] text-sm sm:text-base md:text-lg leading-relaxed"
-//                   style={{ color: '#1E1E1E' }}
-//                 >
-//                   {service.description}
-//                 </p>
-//               </div>
-//             ))}
-//           </div>
-//         </div>
-//       </section>
+                {/* Content */}
+                <div
+                  className="p-4 sm:p-6"
+                  style={{ backgroundColor: '#E8E2D9' }}
+                >
+                  {/* Title */}
+                  <h3
+                    className="font-americana text-lg sm:text-xl md:text-2xl mb-2 sm:mb-3"
+                    style={{ color: '#8B5A2B' }}
+                  >
+                    {product.title}
+                  </h3>
 
-//       {/* Process Section */}
-//       <section
-//         className="w-full py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 md:px-8 lg:px-16"
-//         style={{ backgroundColor: '#E8E2D9' }}
-//       >
-//         <div className="max-w-6xl mx-auto">
-//           <h2
-//             className="font-americana text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-wide text-center mb-8 sm:mb-12 md:mb-16"
-//             style={{ color: '#8B5A2B' }}
-//           >
-//             Our Process
-//           </h2>
-//           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 md:gap-10">
-//             {[
-//               {
-//                 step: '01',
-//                 title: 'Consultation',
-//                 description:
-//                   'Share your vision and requirements with our team.',
-//               },
-//               {
-//                 step: '02',
-//                 title: 'Selection',
-//                 description: 'Browse our collection or design custom pieces.',
-//               },
-//               {
-//                 step: '03',
-//                 title: 'Delivery',
-//                 description:
-//                   'Receive your furnishings with professional setup.',
-//               },
-//             ].map((item, index) => (
-//               <div key={index} className="text-center">
-//                 <div
-//                   className="font-americana text-4xl sm:text-5xl md:text-6xl lg:text-7xl mb-3 sm:mb-4 opacity-30"
-//                   style={{ color: '#8B5A2B' }}
-//                 >
-//                   {item.step}
-//                 </div>
-//                 <h3
-//                   className="font-americana text-xl sm:text-2xl md:text-3xl mb-2 sm:mb-3"
-//                   style={{ color: '#8B5A2B' }}
-//                 >
-//                   {item.title}
-//                 </h3>
-//                 <p
-//                   className="font-[SourceSansPro] text-sm sm:text-base md:text-lg leading-relaxed"
-//                   style={{ color: '#1E1E1E' }}
-//                 >
-//                   {item.description}
-//                 </p>
-//               </div>
-//             ))}
-//           </div>
-//         </div>
-//       </section>
+                  {/* Description */}
+                  <p
+                    className="font-[SourceSansPro] text-sm sm:text-base leading-relaxed"
+                    style={{ color: '#1E1E1E' }}
+                  >
+                    {product.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-//       {/* CTA Section */}
-//       <section className="w-full py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 md:px-8 text-center">
-//         <div className="max-w-3xl mx-auto space-y-4 sm:space-y-6">
-//           <h2
-//             className="font-americana text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-wide"
-//             style={{ color: '#8B5A2B' }}
-//           >
-//             Ready to Get Started?
-//           </h2>
-//           <p
-//             className="font-[SourceSansPro] text-base sm:text-lg md:text-xl leading-relaxed"
-//             style={{ color: '#1E1E1E' }}
-//           >
-//             Let us help you transform your space with our premium home
-//             furnishing solutions.
-//           </p>
-//           <div className="pt-2 sm:pt-4">
-//             <PrimaryButton to="/Contact">Schedule Consultation</PrimaryButton>
-//           </div>
-//         </div>
-//       </section>
-//     </div>
-//   );
-// }
-import React from 'react';
-
-const Services = () => {
-  return <div>SERVICE</div>;
-};
-
-export default Services;
+      {/* Process Section */}
+      <Process />
+    </div>
+  );
+}

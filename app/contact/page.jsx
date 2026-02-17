@@ -1,7 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { FaPhone, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa';
+
+import ContactInfo from './_components/ContactInfo';
+import ContactForm from './_components/ContactForm';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -29,12 +31,15 @@ export default function Contact() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              'url("https://d33609liqwio9r.cloudfront.net/2026-02-15T13:44:34.848Z-top-view-dining-tables-without-food.jpg")',
+              'url("https://d33609liqwio9r.cloudfront.net/2026-02-15T13:46:19.107Z-elegant-modern-room-with-cozy-sofa-design-generated-by-ai.jpg")',
           }}
         ></div>
         <div
           className="absolute inset-0"
-          style={{ backgroundColor: 'rgba(139, 90, 43, 0.7)' }}
+          style={{
+            background:
+              'linear-gradient(to right, rgba(139, 90, 43, 0.95) 0%, rgba(139, 90, 43, 0.85) 50%, rgba(139, 90, 43, 0.3) 100%)',
+          }}
         ></div>
         <div className="relative z-10 flex items-center justify-center h-full px-4 sm:px-6 md:px-8">
           <h1 className="font-americana text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-wider uppercase text-white text-center">
@@ -48,202 +53,43 @@ export default function Contact() {
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 lg:gap-16">
             {/* Contact Information */}
-            <div className="space-y-6 sm:space-y-8">
-              <h2
-                className="font-americana text-2xl sm:text-3xl md:text-4xl tracking-wide mb-6 sm:mb-8"
-                style={{ color: '#8B5A2B' }}
-              >
-                Contact Information
-              </h2>
-
-              <div className="space-y-4 sm:space-y-6">
-                <div className="flex items-start gap-4">
-                  <FaMapMarkerAlt
-                    className="w-5 h-5 sm:w-6 sm:h-6 mt-1 flex-shrink-0"
-                    style={{ color: '#8B5A2B' }}
-                  />
-                  <div>
-                    <h3
-                      className="font-americana text-lg sm:text-xl mb-2"
-                      style={{ color: '#8B5A2B' }}
-                    >
-                      Address
-                    </h3>
-                    <p
-                      className="font-[SourceSansPro] text-sm sm:text-base leading-relaxed"
-                      style={{ color: '#1E1E1E' }}
-                    >
-                      Panipat, Haryana
-                      <br />
-                      India
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <FaPhone
-                    className="w-5 h-5 sm:w-6 sm:h-6 mt-1 flex-shrink-0"
-                    style={{ color: '#8B5A2B' }}
-                  />
-                  <div>
-                    <h3
-                      className="font-americana text-lg sm:text-xl mb-2"
-                      style={{ color: '#8B5A2B' }}
-                    >
-                      Phone
-                    </h3>
-                    <p
-                      className="font-[SourceSansPro] text-sm sm:text-base"
-                      style={{ color: '#1E1E1E' }}
-                    >
-                      +91 XXX XXX XXXX
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <FaEnvelope
-                    className="w-5 h-5 sm:w-6 sm:h-6 mt-1 flex-shrink-0"
-                    style={{ color: '#8B5A2B' }}
-                  />
-                  <div>
-                    <h3
-                      className="font-americana text-lg sm:text-xl mb-2"
-                      style={{ color: '#8B5A2B' }}
-                    >
-                      Email
-                    </h3>
-                    <p
-                      className="font-[SourceSansPro] text-sm sm:text-base"
-                      style={{ color: '#1E1E1E' }}
-                    >
-                      info@thefurnishingboutique.com
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-4 sm:pt-6">
-                <h3
-                  className="font-americana text-lg sm:text-xl mb-3 sm:mb-4"
-                  style={{ color: '#8B5A2B' }}
-                >
-                  Business Hours
-                </h3>
-                <p
-                  className="font-[SourceSansPro] text-sm sm:text-base leading-relaxed"
-                  style={{ color: '#1E1E1E' }}
-                >
-                  Monday - Saturday: 9:00 AM - 6:00 PM
-                  <br />
-                  Sunday: Closed
-                </p>
-              </div>
-            </div>
-
+            <ContactInfo />
             {/* Contact Form */}
-            <div
-              className="p-6 sm:p-8 md:p-10 rounded-lg shadow-lg"
-              style={{ backgroundColor: '#E8E2D9' }}
+            <ContactForm
+              formData={formData}
+              handleChange={handleChange}
+              handleSubmit={handleSubmit}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Map Section */}
+      <section
+        className="w-full py-8 sm:py-12 md:py-16 px-4 sm:px-6 md:px-8"
+        style={{ backgroundColor: '#E8E2D9' }}
+      >
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-6 sm:mb-8">
+            <h2
+              className="font-americana text-2xl sm:text-3xl md:text-4xl tracking-wide mb-4"
+              style={{ color: '#8B5A2B' }}
             >
-              <h2
-                className="font-americana text-2xl sm:text-3xl md:text-4xl tracking-wide mb-6 sm:mb-8"
-                style={{ color: '#8B5A2B' }}
-              >
-                Send Us a Message
-              </h2>
-              <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
-                <div>
-                  <label
-                    htmlFor="name"
-                    className="block font-[SourceSansPro] text-sm sm:text-base mb-2"
-                    style={{ color: '#1E1E1E' }}
-                  >
-                    Name *
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    required
-                    value={formData.name}
-                    onChange={handleChange}
-                    className="w-full px-4 py-2 sm:py-3 rounded border border-[#8B5A2B] focus:outline-none focus:ring-2 focus:ring-[#8B5A2B] text-sm sm:text-base"
-                    style={{ backgroundColor: '#F6F3EF', color: '#1E1E1E' }}
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="block font-[SourceSansPro] text-sm sm:text-base mb-2"
-                    style={{ color: '#1E1E1E' }}
-                  >
-                    Email *
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    required
-                    value={formData.email}
-                    onChange={handleChange}
-                    className="w-full px-4 py-2 sm:py-3 rounded border border-[#8B5A2B] focus:outline-none focus:ring-2 focus:ring-[#8B5A2B] text-sm sm:text-base"
-                    style={{ backgroundColor: '#F6F3EF', color: '#1E1E1E' }}
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="phone"
-                    className="block font-[SourceSansPro] text-sm sm:text-base mb-2"
-                    style={{ color: '#1E1E1E' }}
-                  >
-                    Phone
-                  </label>
-                  <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    className="w-full px-4 py-2 sm:py-3 rounded border border-[#8B5A2B] focus:outline-none focus:ring-2 focus:ring-[#8B5A2B] text-sm sm:text-base"
-                    style={{ backgroundColor: '#F6F3EF', color: '#1E1E1E' }}
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="message"
-                    className="block font-[SourceSansPro] text-sm sm:text-base mb-2"
-                    style={{ color: '#1E1E1E' }}
-                  >
-                    Message *
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    required
-                    rows="5"
-                    value={formData.message}
-                    onChange={handleChange}
-                    className="w-full px-4 py-2 sm:py-3 rounded border border-[#8B5A2B] focus:outline-none focus:ring-2 focus:ring-[#8B5A2B] resize-none text-sm sm:text-base"
-                    style={{ backgroundColor: '#F6F3EF', color: '#1E1E1E' }}
-                  ></textarea>
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full sm:w-auto px-8 sm:px-12 py-3 sm:py-4 font-americana uppercase text-sm sm:text-base tracking-wider transition-all duration-300 hover:opacity-80"
-                  style={{
-                    backgroundColor: '#8B5A2B',
-                    color: '#F6F3EF',
-                  }}
-                >
-                  Send Message
-                </button>
-              </form>
-            </div>
+              Find Us Here
+            </h2>
+            <div className="w-20 h-1 bg-[#8B5A2B] mx-auto"></div>
+          </div>
+          <div className="w-full rounded-lg overflow-hidden shadow-lg">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3145.599397333803!2d76.95830157552929!3d29.39954187525477!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjnCsDIzJzU4LjQiTiA3NsKwNTcnMzkuMiJF!5e1!3m2!1sen!2sin!4v1771259447967!5m2!1sen!2sin"
+              width="100%"
+              height="450"
+              style={{ border: 0 }}
+              allowFullScreen=""
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="w-full h-[300px] sm:h-[400px] md:h-[450px]"
+            />
           </div>
         </div>
       </section>

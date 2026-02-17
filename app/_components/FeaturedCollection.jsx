@@ -11,28 +11,28 @@ export default function FeaturedCollection() {
       title: 'Luxury Bedsheets',
       image:
         'https://d33609liqwio9r.cloudfront.net/2026-02-15T14:04:28.841Z-bedsheet.jpg',
-      link: '/portfolio',
+      link: '/collections',
     },
     {
       id: 2,
       title: 'Premium Cushions',
       image:
         'https://d33609liqwio9r.cloudfront.net/2026-02-15T13:46:19.107Z-elegant-modern-room-with-cozy-sofa-design-generated-by-ai.jpg',
-      link: '/portfolio',
+      link: '/collections',
     },
     {
       id: 3,
       title: 'Elegant Table Runners',
       image:
         'https://d33609liqwio9r.cloudfront.net/2026-02-15T13:44:34.848Z-top-view-dining-tables-without-food.jpg',
-      link: '/portfolio',
+      link: '/collections',
     },
     {
       id: 4,
       title: 'Soft Towels',
       image:
         'https://d33609liqwio9r.cloudfront.net/2026-02-15T13:58:17.909Z-super-soft-black-towels-generative-ai_819793-20.jpg',
-      link: '/portfolio',
+      link: '/collections',
     },
   ];
 
