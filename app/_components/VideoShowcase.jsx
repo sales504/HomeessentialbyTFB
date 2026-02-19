@@ -40,7 +40,7 @@ export default function VideoShowcase({
             src={videoSrc}
             controls
             autoPlay
-            className="w-full h-full object-cover"
+            className="w-full h-full object-contain"
             onEnded={() => setIsPlaying(false)}
           >
             Your browser does not support the video tag.

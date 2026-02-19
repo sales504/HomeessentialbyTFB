@@ -12,15 +12,7 @@ export default function Share() {
       <div className="w-0.5 h-12" style={{ backgroundColor: '#8B5A2B' }}></div>
       <div className="flex flex-col gap-4 text-white">
         <Link
-          href="https://linkedin.com"
-          className="transition-colors duration-300 hover:opacity-70"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <FaLinkedin className="h-auto w-7" />
-        </Link>
-        <Link
-          href="https://instagram.com"
+          href="https://www.instagram.com/homeessentials_by_tfb?igsh=bG53c2ZqeHV0cHY="
           className="transition-colors duration-300 hover:opacity-70"
           target="_blank"
           rel="noopener noreferrer"
@@ -28,7 +20,7 @@ export default function Share() {
           <FaInstagram className="h-auto w-7" />
         </Link>
         <Link
-          href="https://facebook.com"
+          href="https://www.facebook.com/share/1DKCrkecra/"
           className="transition-colors duration-300 hover:opacity-70"
           target="_blank"
           rel="noopener noreferrer"

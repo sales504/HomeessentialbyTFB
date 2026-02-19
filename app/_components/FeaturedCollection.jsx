@@ -10,28 +10,28 @@ export default function FeaturedCollection() {
       id: 1,
       title: 'Luxury Bedsheets',
       image:
-        'https://d33609liqwio9r.cloudfront.net/2026-02-15T14:04:28.841Z-bedsheet.jpg',
+        'https://d33609liqwio9r.cloudfront.net/2026-02-19T15:22:35.936Z-WhatsApp%20Image%202026-02-17%20at%2016.06.08%20(2).jpeg',
       link: '/collections',
     },
     {
       id: 2,
       title: 'Premium Cushions',
       image:
-        'https://d33609liqwio9r.cloudfront.net/2026-02-15T13:46:19.107Z-elegant-modern-room-with-cozy-sofa-design-generated-by-ai.jpg',
+        'https://d33609liqwio9r.cloudfront.net/2026-02-19T15:24:01.114Z-WhatsApp%20Image%202026-02-17%20at%2016.06.01%20(1).jpeg',
       link: '/collections',
     },
     {
       id: 3,
-      title: 'Elegant Table Runners',
+      title: 'Elegant linen',
       image:
-        'https://d33609liqwio9r.cloudfront.net/2026-02-15T13:44:34.848Z-top-view-dining-tables-without-food.jpg',
+        'https://d33609liqwio9r.cloudfront.net/2026-02-19T15:25:21.868Z-WhatsApp%20Image%202026-02-17%20at%2016.05.59%20(1).jpeg',
       link: '/collections',
     },
     {
       id: 4,
       title: 'Soft Towels',
       image:
-        'https://d33609liqwio9r.cloudfront.net/2026-02-15T13:58:17.909Z-super-soft-black-towels-generative-ai_819793-20.jpg',
+        'https://d33609liqwio9r.cloudfront.net/2026-02-19T15:26:39.331Z-WhatsApp%20Image%202026-02-17%20at%2016.05.57.jpeg',
       link: '/collections',
     },
   ];
@@ -82,7 +82,7 @@ export default function FeaturedCollection() {
         </AnimateOnScroll>
 
         {/* Grid Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 md:gap-10">
           {items.map((item, index) => (
             <AnimateOnScroll
               key={item.id}
@@ -91,10 +91,10 @@ export default function FeaturedCollection() {
             >
               <Link
                 href={item.link}
-                className="group relative overflow-hidden aspect-square block"
+                className="group relative overflow-hidden rounded-lg shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-[1.02] block"
               >
                 {/* Image Container */}
-                <div className="relative w-full h-full overflow-hidden bg-gray-200">
+                <div className="relative aspect-square overflow-hidden">
                   <Image
                     src={item.image}
                     alt={item.title}
@@ -103,14 +103,20 @@ export default function FeaturedCollection() {
                   />
                   {/* Brown Overlay on Hover */}
                   <div
-                    className="absolute inset-0 opacity-0 group-hover:opacity-50 transition-opacity duration-500"
+                    className="absolute inset-0 opacity-0 group-hover:opacity-70 transition-opacity duration-500"
                     style={{ backgroundColor: '#8B5A2B' }}
                   ></div>
                 </div>
 
-                {/* Title */}
-                <div className="absolute bottom-0 left-0 right-0 p-6 text-[#C2A56B] z-10">
-                  <h3 className="font-americana text-xl md:text-2xl uppercase tracking-wide">
+                {/* Content */}
+                <div
+                  className="p-4 sm:p-6"
+                  style={{ backgroundColor: '#E8E2D9' }}
+                >
+                  <h3
+                    className="font-americana text-lg sm:text-xl md:text-2xl"
+                    style={{ color: '#8B5A2B' }}
+                  >
                     {item.title}
                   </h3>
                 </div>

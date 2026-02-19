@@ -104,7 +104,7 @@ export default function Services() {
                   <div
                     key={product.id}
                     className="group relative overflow-hidden rounded-lg shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-[1.02]"
-                    style={{ backgroundColor: '#FFFFFF' }}
+                    style={{ backgroundColor: '#E8E2D9' }}
                   >
                     {/* Media Container */}
                     <div className="relative aspect-square overflow-hidden">

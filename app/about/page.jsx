@@ -2,7 +2,7 @@ import PrimaryButton from '../_components/PrimaryButton';
 import Value from './_components/Value';
 import Story from './_components/Story';
 import VideoShowcase from '../_components/VideoShowcase';
-import Testimonial from './_components/Testimonial';
+// import Testimonial from './_components/Testimonial';
 
 export default function About() {
   return (
@@ -50,8 +50,8 @@ export default function About() {
             <div className="w-20 h-1 bg-[#8B5A2B] mx-auto"></div>
           </div>
           <VideoShowcase
-            imageSrc="https://d33609liqwio9r.cloudfront.net/2026-02-15T13:46:19.107Z-elegant-modern-room-with-cozy-sofa-design-generated-by-ai.jpg"
-            videoSrc="/225358_medium.mp4"
+            imageSrc="https://d33609liqwio9r.cloudfront.net/2026-02-19T15:46:55.327Z-WhatsApp%20Image%202026-02-17%20at%2016.06.02.jpeg"
+            videoSrc="/wer.mp4"
             altText="TFB Craftsmanship Showcase"
           />
         </div>
@@ -59,9 +59,6 @@ export default function About() {
 
       {/* Values Section */}
       <Value />
-
-      {/* Testimonials Section */}
-      <Testimonial />
 
       {/* CTA Section */}
       <section className="w-full py-8 sm:py-10 md:py-12 lg:py-16 px-4 sm:px-6 md:px-8 text-center">

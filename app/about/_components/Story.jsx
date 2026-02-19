@@ -21,7 +21,7 @@ const Story = () => {
             {/* Main Image */}
             <div className="relative w-full h-full rounded-lg overflow-hidden shadow-2xl">
               <Image
-                src="https://d33609liqwio9r.cloudfront.net/2026-02-15T14:04:28.841Z-bedsheet.jpg"
+                src="https://d33609liqwio9r.cloudfront.net/2026-02-19T15:44:17.839Z-WhatsApp%20Image%202026-02-17%20at%2016.06.00%20(1).jpeg"
                 alt="Our craftsmanship"
                 fill
                 className="object-cover hover:scale-105 transition-transform duration-700"

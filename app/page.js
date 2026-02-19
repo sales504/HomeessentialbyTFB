@@ -5,6 +5,7 @@ import Share from './_components/Share';
 import FeaturedCollection from './_components/FeaturedCollection';
 import PrimaryButton from './_components/PrimaryButton';
 import Philosophy from './_components/Philosophy';
+import Testimonial from './_components/Testimonial';
 
 export default function Home() {
   return (
@@ -100,6 +101,9 @@ export default function Home() {
 
       {/* Featured Collection Section */}
       <FeaturedCollection />
+
+      {/* Testimonials Section */}
+      <Testimonial />
 
       {/* Philosophy Section */}
       <Philosophy />

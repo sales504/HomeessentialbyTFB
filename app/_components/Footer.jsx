@@ -36,15 +36,7 @@ export default function Footer() {
             {/* Social Media Links */}
             <div className="flex gap-3 pt-2">
               <Link
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-opacity duration-300 hover:opacity-70"
-              >
-                <FaLinkedin className="w-5 h-5" style={{ color: '#8B5A2B' }} />
-              </Link>
-              <Link
-                href="https://instagram.com"
+                href="https://www.instagram.com/homeessentials_by_tfb?igsh=bG53c2ZqeHV0cHY="
                 target="_blank"
                 rel="noopener noreferrer"
                 className="transition-opacity duration-300 hover:opacity-70"
@@ -52,7 +44,7 @@ export default function Footer() {
                 <FaInstagram className="w-5 h-5" style={{ color: '#8B5A2B' }} />
               </Link>
               <Link
-                href="https://facebook.com"
+                href="https://www.facebook.com/share/1DKCrkecra/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="transition-opacity duration-300 hover:opacity-70"

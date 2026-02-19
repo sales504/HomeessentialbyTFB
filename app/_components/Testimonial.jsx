@@ -12,35 +12,35 @@ export default function Testimonial() {
   const testimonials = [
     {
       id: 1,
-      name: 'Sarah Mitchell',
+      name: 'Mr. Yogendra Singh',
       role: 'Interior Designer',
       rating: 5,
       text: 'The quality of TFB products is exceptional. Every piece we ordered exceeded our expectations. The attention to detail and craftsmanship is evident in every stitch. Our clients absolutely love the transformations!',
     },
     {
       id: 2,
-      name: 'Michael Chen',
+      name: 'Mr. Vijay Kumar',
       role: 'Homeowner',
       rating: 5,
       text: 'TFB transformed our bedroom completely. The luxury bedsheets are incredibly soft and the cushions add the perfect touch of elegance. Worth every penny! The customer service was outstanding too.',
     },
     {
       id: 3,
-      name: 'Emily Rodriguez',
+      name: 'Mr. Rahul Verma',
       role: 'Boutique Hotel Owner',
       rating: 5,
       text: 'We furnished our entire boutique hotel with TFB products. Our guests constantly compliment the quality and comfort. The investment has paid off tremendously in positive reviews and repeat bookings.',
     },
     {
       id: 4,
-      name: 'David Thompson',
+      name: 'Mrs. Anjali Mehta',
       role: 'Property Developer',
       rating: 5,
       text: 'As a developer, I need reliable suppliers who deliver on time and quality. TFB has been an excellent partner for all our luxury residential projects. Their products add tremendous value to our properties.',
     },
     {
       id: 5,
-      name: 'Jessica Williams',
+      name: 'Mr. Arjun Dutta',
       role: 'Home Stylist',
       rating: 5,
       text: 'TFB is my go-to source for premium home furnishings. Their collection is stunning and the quality is unmatched. My clients are always thrilled with the results. Highly recommend to anyone looking for luxury home textiles!',
@@ -65,7 +65,7 @@ export default function Testimonial() {
 
   return (
     <section
-      className="w-full py-8 sm:py-10 md:py-12 px-4 sm:px-6 md:px-8"
+      className="w-full mb-20 py-8 sm:py-10 md:py-12 px-4 sm:px-6 md:px-8"
       style={{ backgroundColor: '#FFFFFF' }}
     >
       <div className="max-w-4xl mx-auto">
