@@ -53,7 +53,7 @@ export default function Login() {
       );
 
       // Redirect to dashboard
-      router.push('/admin/dashboard');
+      router.push('/dashboard');
     } catch (err) {
       console.error('Login error:', err);
       setError('An error occurred. Please try again.');

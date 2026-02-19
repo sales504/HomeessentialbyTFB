@@ -30,7 +30,7 @@ export default function Dashboard() {
       } = await supabase.auth.getSession();
 
       if (!session) {
-        router.push('/admin/login');
+        router.push('/login');
       } else {
         setIsAuthenticated(true);
         setLoading(false);
@@ -44,7 +44,7 @@ export default function Dashboard() {
     await supabase.auth.signOut();
     localStorage.removeItem('isAdminAuthenticated');
     localStorage.removeItem('adminUser');
-    router.push('/admin/login');
+    router.push('/login');
   };
 
   // Show loading state while checking authentication
