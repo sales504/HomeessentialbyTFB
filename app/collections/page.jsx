@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { FaPlus } from 'react-icons/fa';
 import CTA from './_components/CTA';
 import { supabase } from '../../_Services/SupabaseClient';
@@ -9,6 +9,7 @@ import { supabase } from '../../_Services/SupabaseClient';
 export default function Collections() {
   const [collections, setCollections] = useState([]);
   const [loading, setLoading] = useState(true);
+  const router = useRouter();
 
   useEffect(() => {
     fetchCollections();
@@ -72,14 +73,14 @@ export default function Collections() {
             >
               Featured Collections
             </h2>
-            <Link
-              href="/admin/login"
+            <button
+              onClick={() => router.push('/admin/login')}
               className="absolute top-0 right-0 flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full transition-all duration-300 hover:scale-110 group"
               style={{ backgroundColor: '#8B5A2B' }}
               title="Add new collection"
             >
               <FaPlus className="text-white text-sm sm:text-base md:text-lg group-hover:rotate-90 transition-transform duration-300" />
-            </Link>
+            </button>
             <div className="w-20 h-1 bg-[#8B5A2B] mx-auto mb-4 sm:mb-6"></div>
             <p
               className="font-[SourceSansPro] text-base sm:text-lg md:text-xl leading-relaxed max-w-3xl mx-auto"
