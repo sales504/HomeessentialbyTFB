@@ -148,7 +148,7 @@ export default function Footer() {
               style={{ color: '#1E1E1E' }}
             >
               <li>Panipat, India</li>
-              <li>Email: info@tfb.com</li>
+              <li>Email: sales@homeessentialsbytfb.com</li>
               <li>Phone: +91 9812080444</li>
             </ul>
           </div>

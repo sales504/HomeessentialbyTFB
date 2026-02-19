@@ -73,7 +73,7 @@ const ContactInfo = () => {
               className="font-[SourceSansPro] text-sm sm:text-base"
               style={{ color: '#1E1E1E' }}
             >
-              info@thefurnishingboutique.com
+              sales@homeessentialsbytfb.com
             </p>
           </div>
         </div>

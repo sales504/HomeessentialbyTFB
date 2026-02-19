@@ -1,14 +1,66 @@
 'use client';
 
-import { useState } from 'react';
-import { FaBox, FaImages, FaCog, FaBars, FaTimes } from 'react-icons/fa';
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import {
+  FaBox,
+  FaImages,
+  FaCog,
+  FaBars,
+  FaTimes,
+  FaSignOutAlt,
+} from 'react-icons/fa';
+import { supabase } from '../../../_Services/SupabaseClient';
 import Collections from './_components/Collections';
 import Products from './_components/Products';
 import Settings from './_components/Settings';
 
 export default function Dashboard() {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState('collections');
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  // Check authentication on mount
+  useEffect(() => {
+    const checkAuth = async () => {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+
+      if (!session) {
+        router.push('/admin/login');
+      } else {
+        setIsAuthenticated(true);
+        setLoading(false);
+      }
+    };
+    checkAuth();
+  }, [router]);
+
+  // Handle logout
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    localStorage.removeItem('isAdminAuthenticated');
+    localStorage.removeItem('adminUser');
+    router.push('/admin/login');
+  };
+
+  // Show loading state while checking authentication
+  if (loading || !isAuthenticated) {
+    return (
+      <div
+        className="flex items-center justify-center h-screen"
+        style={{ backgroundColor: '#F6F3EF' }}
+      >
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#8B5A2B] mx-auto"></div>
+          <p className="mt-4 font-[SourceSansPro] text-[#8B5A2B]">Loading...</p>
+        </div>
+      </div>
+    );
+  }
 
   const menuItems = [
     { id: 'collections', label: 'Collections', icon: FaBox },
@@ -71,7 +123,14 @@ export default function Dashboard() {
           </nav>
 
           {/* Logout */}
-          <div className="p-4 border-t border-white/20">
+          <div className="p-4 border-t border-white/20 space-y-2">
+            <button
+              onClick={handleLogout}
+              className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-lg text-white hover:bg-red-600 transition-all duration-200 font-[SourceSansPro] bg-red-500"
+            >
+              <FaSignOutAlt className="text-lg" />
+              <span>Logout</span>
+            </button>
             <button
               onClick={() => (window.location.href = '/collections')}
               className="w-full px-4 py-3 rounded-lg text-white hover:bg-white/10 transition-all duration-200 font-[SourceSansPro]"

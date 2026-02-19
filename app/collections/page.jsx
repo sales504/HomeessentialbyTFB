@@ -1,47 +1,36 @@
-import Image from 'next/image';
+'use client';
+
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { FaPlus } from 'react-icons/fa';
 import CTA from './_components/CTA';
+import { supabase } from '../../_Services/SupabaseClient';
 
 export default function Collections() {
-  const collections = [
-    {
-      id: 1,
-      title: 'Luxury Bedsheets',
-      image:
-        'https://d33609liqwio9r.cloudfront.net/2026-02-15T14:04:28.841Z-bedsheet.jpg',
-    },
-    {
-      id: 2,
-      title: 'Premium Cushions',
-      image:
-        'https://d33609liqwio9r.cloudfront.net/2026-02-15T13:46:19.107Z-elegant-modern-room-with-cozy-sofa-design-generated-by-ai.jpg',
-    },
-    {
-      id: 3,
-      title: 'Table Runners',
-      image:
-        'https://d33609liqwio9r.cloudfront.net/2026-02-15T13:44:34.848Z-top-view-dining-tables-without-food.jpg',
-    },
-    {
-      id: 4,
-      title: 'Soft Towels',
-      image:
-        'https://d33609liqwio9r.cloudfront.net/2026-02-15T13:58:17.909Z-super-soft-black-towels-generative-ai_819793-20.jpg',
-    },
-    {
-      id: 5,
-      title: 'Decorative Rugs',
-      image:
-        'https://d33609liqwio9r.cloudfront.net/2026-02-15T14:04:28.841Z-bedsheet.jpg',
-    },
-    {
-      id: 6,
-      title: 'Curtains & Drapes',
-      image:
-        'https://d33609liqwio9r.cloudfront.net/2026-02-15T13:46:19.107Z-elegant-modern-room-with-cozy-sofa-design-generated-by-ai.jpg',
-    },
-  ];
+  const [collections, setCollections] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchCollections();
+  }, []);
+
+  const fetchCollections = async () => {
+    try {
+      setLoading(true);
+      const { data, error } = await supabase
+        .from('collections')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+
+      setCollections(data || []);
+    } catch (error) {
+      console.error('Error fetching collections:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="w-full" style={{ backgroundColor: '#F6F3EF' }}>
@@ -84,7 +73,7 @@ export default function Collections() {
               Featured Collections
             </h2>
             <Link
-              href="/login"
+              href="/admin/login"
               className="absolute top-0 right-0 flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full transition-all duration-300 hover:scale-110 group"
               style={{ backgroundColor: '#8B5A2B' }}
               title="Add new collection"
@@ -101,42 +90,70 @@ export default function Collections() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 md:gap-10">
-            {collections.map((item) => (
-              <div
-                key={item.id}
-                className="group relative overflow-hidden rounded-lg shadow-lg transition-transform duration-300 hover:scale-[1.02]"
-              >
-                {/* Image */}
-                <div className="relative aspect-square overflow-hidden">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  {/* Overlay */}
-                  <div
-                    className="absolute inset-0 opacity-0 group-hover:opacity-70 transition-opacity duration-500"
-                    style={{ backgroundColor: '#8B5A2B' }}
-                  ></div>
-                </div>
+          {/* Loading State */}
+          {loading && (
+            <div className="flex items-center justify-center py-12">
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#8B5A2B]"></div>
+            </div>
+          )}
 
-                {/* Content */}
-                <div
-                  className="p-4 sm:p-6"
-                  style={{ backgroundColor: '#E8E2D9' }}
-                >
-                  <h3
-                    className="font-americana text-lg sm:text-xl md:text-2xl mb-2 sm:mb-3"
-                    style={{ color: '#8B5A2B' }}
-                  >
-                    {item.title}
-                  </h3>
+          {/* Collections Grid */}
+          {!loading && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 md:gap-10">
+              {collections.length === 0 ? (
+                <div className="col-span-full text-center py-12">
+                  <p className="font-[SourceSansPro] text-gray-500 text-lg">
+                    No collections available yet.
+                  </p>
                 </div>
-              </div>
-            ))}
-          </div>
+              ) : (
+                collections.map((item) => (
+                  <div
+                    key={item.id}
+                    className="group relative overflow-hidden rounded-lg shadow-lg transition-transform duration-300 hover:scale-[1.02]"
+                  >
+                    {/* Media */}
+                    <div className="relative aspect-square overflow-hidden">
+                      {item.media_type === 'image' ? (
+                        <img
+                          src={item.media_url}
+                          alt={item.title}
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        />
+                      ) : (
+                        <video
+                          src={item.media_url}
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        />
+                      )}
+                      {/* Overlay */}
+                      <div
+                        className="absolute inset-0 opacity-0 group-hover:opacity-70 transition-opacity duration-500"
+                        style={{ backgroundColor: '#8B5A2B' }}
+                      ></div>
+                    </div>
+
+                    {/* Content */}
+                    <div
+                      className="p-4 sm:p-6"
+                      style={{ backgroundColor: '#E8E2D9' }}
+                    >
+                      <h3
+                        className="font-americana text-lg sm:text-xl md:text-2xl mb-2 sm:mb-3"
+                        style={{ color: '#8B5A2B' }}
+                      >
+                        {item.title}
+                      </h3>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          )}
         </div>
       </section>
 

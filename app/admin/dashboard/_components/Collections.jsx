@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   FaPlus,
   FaEdit,
@@ -10,38 +10,104 @@ import {
   FaImage,
   FaVideo,
 } from 'react-icons/fa';
-import Image from 'next/image';
+import toast, { Toaster } from 'react-hot-toast';
+import { supabase } from '../../../../_Services/SupabaseClient';
 
 export default function Collections() {
-  const [collections, setCollections] = useState([
-    {
-      id: 1,
-      title: 'Luxury Bedsheets',
-      mediaType: 'image',
-      mediaUrl:
-        'https://d33609liqwio9r.cloudfront.net/2026-02-15T14:04:28.841Z-bedsheet.jpg',
-    },
-    {
-      id: 2,
-      title: 'Premium Cushions',
-      mediaType: 'image',
-      mediaUrl:
-        'https://d33609liqwio9r.cloudfront.net/2026-02-15T13:46:19.107Z-elegant-modern-room-with-cozy-sofa-design-generated-by-ai.jpg',
-    },
-  ]);
+  const [collections, setCollections] = useState([]);
   const [isAdding, setIsAdding] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [formData, setFormData] = useState({
     title: '',
     mediaUrl: '',
+    mediaType: 'image',
   });
+  const [imageFile, setImageFile] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [fetching, setFetching] = useState(true);
+
+  // Fetch collections from Supabase on mount
+  useEffect(() => {
+    fetchCollections();
+  }, []);
+
+  const fetchCollections = async () => {
+    try {
+      setFetching(true);
+
+      const { data, error } = await supabase
+        .from('collections')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        throw error;
+      }
+
+      setCollections(data || []);
+    } catch (error) {
+      toast.error('Error fetching collections');
+    } finally {
+      setFetching(false);
+    }
+  };
+
+  // Upload file to Cloudinary
+  const uploadToCloudinary = async (file) => {
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+
+      const response = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (!response.ok) {
+        throw new Error('Upload failed');
+      }
+
+      const data = await response.json();
+      return data;
+    } catch (error) {
+      console.error('Cloudinary upload error:', error);
+      throw error;
+    }
+  };
+
+  // Delete file from Cloudinary
+  const deleteFromCloudinary = async (publicId) => {
+    try {
+      if (!publicId) return;
+
+      const response = await fetch('/api/upload', {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ publicId }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Delete failed');
+      }
+
+      return await response.json();
+    } catch (error) {
+      console.error('Cloudinary delete error:', error);
+      throw error;
+    }
+  };
 
   const handleFileChange = (e) => {
     const file = e.target.files[0];
     if (file) {
+      const isVideo = file.type.startsWith('video/');
+      setImageFile(file);
+
+      // Create preview
       const reader = new FileReader();
       reader.onloadend = () => {
-        const isVideo = file.type.startsWith('video/');
         setFormData({
           ...formData,
           mediaUrl: reader.result,
@@ -52,19 +118,47 @@ export default function Collections() {
     }
   };
 
-  const handleAdd = () => {
-    if (formData.title && formData.mediaUrl) {
-      setCollections([
-        ...collections,
-        {
-          id: Date.now(),
-          title: formData.title,
-          mediaType: formData.mediaType,
-          mediaUrl: formData.mediaUrl,
-        },
-      ]);
-      setFormData({ title: '', mediaUrl: '' });
+  const handleAdd = async () => {
+    if (!formData.title || !imageFile) {
+      toast.error('Please fill in all fields and upload a file');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      // Upload to Cloudinary
+      toast.loading('Uploading file...');
+      const uploadResult = await uploadToCloudinary(imageFile);
+      toast.dismiss();
+
+      // Insert into database with Cloudinary URL
+      const { data, error } = await supabase
+        .from('collections')
+        .insert([
+          {
+            title: formData.title,
+            media_type: formData.mediaType,
+            media_url: uploadResult.url,
+            cloudinary_id: uploadResult.publicId,
+          },
+        ])
+        .select();
+
+      if (error) throw error;
+
+      // Refresh collections list
+      await fetchCollections();
+
+      // Reset form
+      setFormData({ title: '', mediaUrl: '', mediaType: 'image' });
+      setImageFile(null);
       setIsAdding(false);
+      toast.success('Collection added successfully!');
+    } catch (error) {
+      toast.dismiss();
+      toast.error('Error adding collection. Please try again.');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -72,44 +166,120 @@ export default function Collections() {
     const collection = collections.find((c) => c.id === id);
     setFormData({
       title: collection.title,
-      mediaUrl: collection.mediaUrl || '',
+      mediaUrl: collection.media_url || '',
+      mediaType: collection.media_type || 'image',
     });
     setEditingId(id);
   };
 
-  const handleUpdate = () => {
-    if (formData.title && formData.mediaUrl) {
-      setCollections(
-        collections.map((c) =>
-          c.id === editingId
-            ? {
-                ...c,
-                title: formData.title,
-                mediaType: formData.mediaType,
-                mediaUrl: formData.mediaUrl,
-              }
-            : c,
-        ),
-      );
-      setFormData({ title: '', mediaUrl: '' });
+  const handleUpdate = async () => {
+    if (!formData.title) {
+      toast.error('Please fill in the title');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      let mediaUrl = formData.mediaUrl;
+      let cloudinaryId = null;
+
+      // If new file is uploaded
+      if (imageFile) {
+        const collection = collections.find((c) => c.id === editingId);
+
+        // Delete old file from Cloudinary
+        if (collection.cloudinary_id) {
+          await deleteFromCloudinary(collection.cloudinary_id);
+        }
+
+        // Upload new file
+        toast.loading('Uploading file...');
+        const uploadResult = await uploadToCloudinary(imageFile);
+        toast.dismiss();
+        mediaUrl = uploadResult.url;
+        cloudinaryId = uploadResult.publicId;
+      }
+
+      // Update database
+      const updateData = {
+        title: formData.title,
+        media_type: formData.mediaType,
+        media_url: mediaUrl,
+      };
+
+      if (cloudinaryId) {
+        updateData.cloudinary_id = cloudinaryId;
+      }
+
+      const { error } = await supabase
+        .from('collections')
+        .update(updateData)
+        .eq('id', editingId);
+
+      if (error) throw error;
+
+      // Refresh collections list
+      await fetchCollections();
+
+      // Reset form
+      setFormData({ title: '', mediaUrl: '', mediaType: 'image' });
+      setImageFile(null);
       setEditingId(null);
+      toast.success('Collection updated successfully!');
+    } catch (error) {
+      toast.dismiss();
+      toast.error('Error updating collection. Please try again.');
+    } finally {
+      setLoading(false);
     }
   };
 
-  const handleDelete = (id) => {
-    if (confirm('Are you sure you want to delete this collection?')) {
-      setCollections(collections.filter((c) => c.id !== id));
+  const handleDelete = async (id) => {
+    if (!confirm('Are you sure you want to delete this collection?')) {
+      return;
+    }
+
+    setLoading(true);
+    try {
+      // Find the collection to get cloudinary_id
+      const collection = collections.find((c) => c.id === id);
+
+      // Delete from Cloudinary if exists
+      if (collection?.cloudinary_id) {
+        toast.loading('Deleting file...');
+        await deleteFromCloudinary(collection.cloudinary_id);
+        toast.dismiss();
+      }
+
+      // Delete from database
+      const { error } = await supabase
+        .from('collections')
+        .delete()
+        .eq('id', id);
+
+      if (error) throw error;
+
+      // Refresh collections list
+      await fetchCollections();
+      toast.success('Collection deleted successfully!');
+    } catch (error) {
+      toast.dismiss();
+      toast.error('Error deleting collection. Please try again.');
+    } finally {
+      setLoading(false);
     }
   };
 
   const handleCancel = () => {
-    setFormData({ title: '', mediaUrl: '' });
+    setFormData({ title: '', mediaUrl: '', mediaType: 'image' });
+    setImageFile(null);
     setIsAdding(false);
     setEditingId(null);
   };
 
   return (
     <div>
+      <Toaster position="top-right" />
       {/* Header */}
       <div className="flex items-center justify-between mb-6 sm:mb-8">
         <div>
@@ -124,7 +294,8 @@ export default function Collections() {
         {!isAdding && !editingId && (
           <button
             onClick={() => setIsAdding(true)}
-            className="flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-3 rounded-lg text-white transition-all duration-300 hover:shadow-lg font-[SourceSansPro]"
+            disabled={loading}
+            className="flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-3 rounded-lg text-white transition-all duration-300 hover:shadow-lg font-[SourceSansPro] disabled:opacity-50"
             style={{ backgroundColor: '#8B5A2B' }}
           >
             <FaPlus />
@@ -132,6 +303,13 @@ export default function Collections() {
           </button>
         )}
       </div>
+
+      {/* Loading State */}
+      {fetching && (
+        <div className="flex items-center justify-center py-12">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#8B5A2B]"></div>
+        </div>
+      )}
 
       {/* Add/Edit Form */}
       {(isAdding || editingId) && (
@@ -185,19 +363,22 @@ export default function Collections() {
                 >
                   Preview
                 </label>
-                <div className="relative w-full h-48 rounded-lg overflow-hidden border-2 border-[#E8E2D9]">
+                <div className="relative w-full max-w-md  rounded-lg overflow-hidden border-2 border-[#E8E2D9] bg-black">
                   {formData.mediaType === 'image' ? (
-                    <Image
+                    <img
                       src={formData.mediaUrl}
                       alt="Preview"
-                      fill
-                      className="object-cover"
+                      className="w-full h-full object-cover"
                     />
                   ) : (
                     <video
                       src={formData.mediaUrl}
                       controls
-                      className="w-full h-full object-cover"
+                      autoPlay
+                      muted
+                      loop
+                      controlsList="nodownload"
+                      className="w-full h-full object-contain"
                     />
                   )}
                 </div>
@@ -206,15 +387,17 @@ export default function Collections() {
             <div className="flex gap-3">
               <button
                 onClick={editingId ? handleUpdate : handleAdd}
-                className="flex items-center gap-2 px-6 py-3 rounded-lg text-white transition-all duration-300 hover:shadow-lg font-[SourceSansPro]"
+                disabled={loading}
+                className="flex items-center gap-2 px-6 py-3 rounded-lg text-white transition-all duration-300 hover:shadow-lg font-[SourceSansPro] disabled:opacity-50 disabled:cursor-not-allowed"
                 style={{ backgroundColor: '#8B5A2B' }}
               >
                 <FaSave />
-                {editingId ? 'Update' : 'Add'}
+                {loading ? 'Saving...' : editingId ? 'Update' : 'Add'}
               </button>
               <button
                 onClick={handleCancel}
-                className="flex items-center gap-2 px-6 py-3 rounded-lg border-2 transition-all duration-300 font-[SourceSansPro]"
+                disabled={loading}
+                className="flex items-center gap-2 px-6 py-3 rounded-lg border-2 transition-all duration-300 font-[SourceSansPro] disabled:opacity-50"
                 style={{ borderColor: '#8B5A2B', color: '#8B5A2B' }}
               >
                 <FaTimes />
@@ -226,58 +409,74 @@ export default function Collections() {
       )}
 
       {/* Collections List */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-        {collections.map((collection) => (
-          <div
-            key={collection.id}
-            className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
-          >
-            {/* Media Display */}
-            {collection.mediaUrl && (
-              <div className="relative h-48">
-                {collection.mediaType === 'image' ? (
-                  <Image
-                    src={collection.mediaUrl}
-                    alt={collection.title}
-                    fill
-                    className="object-cover"
-                  />
-                ) : (
-                  <video
-                    src={collection.mediaUrl}
-                    className="w-full h-full object-cover"
-                  />
-                )}
-              </div>
-            )}
-            <div className="p-4 sm:p-6">
-              <h3
-                className="font-americana text-lg sm:text-xl tracking-wide mb-2"
-                style={{ color: '#8B5A2B' }}
-              >
-                {collection.title}
-              </h3>
-              <div className="flex gap-2">
-                <button
-                  onClick={() => handleEdit(collection.id)}
-                  className="flex items-center gap-2 px-4 py-2 rounded-lg text-white transition-all duration-300 hover:shadow-lg font-[SourceSansPro] text-sm"
-                  style={{ backgroundColor: '#8B5A2B' }}
-                >
-                  <FaEdit />
-                  Edit
-                </button>
-                <button
-                  onClick={() => handleDelete(collection.id)}
-                  className="flex items-center gap-2 px-4 py-2 rounded-lg bg-red-600 text-white transition-all duration-300 hover:shadow-lg font-[SourceSansPro] text-sm"
-                >
-                  <FaTrash />
-                  Delete
-                </button>
-              </div>
+      {!fetching && (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          {collections.length === 0 ? (
+            <div className="col-span-full text-center py-12">
+              <p className="font-[SourceSansPro] text-gray-500">
+                No collections yet. Add your first collection!
+              </p>
             </div>
-          </div>
-        ))}
-      </div>
+          ) : (
+            collections.map((collection) => (
+              <div
+                key={collection.id}
+                className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
+              >
+                {/* Media Display */}
+                {collection.media_url && (
+                  <div className="relative aspect-square">
+                    {collection.media_type === 'image' ? (
+                      <img
+                        src={collection.media_url}
+                        alt={collection.title}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <video
+                        src={collection.media_url}
+                        controls
+                        autoPlay
+                        muted
+                        loop
+                        controlsList="nodownload"
+                        className="w-full h-full object-contain"
+                      />
+                    )}
+                  </div>
+                )}
+                <div className="p-4 sm:p-6">
+                  <h3
+                    className="font-americana text-lg sm:text-xl tracking-wide mb-2"
+                    style={{ color: '#8B5A2B' }}
+                  >
+                    {collection.title}
+                  </h3>
+                  <div className="flex gap-2">
+                    <button
+                      onClick={() => handleEdit(collection.id)}
+                      disabled={loading}
+                      className="flex items-center gap-2 px-4 py-2 rounded-lg text-white transition-all duration-300 hover:shadow-lg font-[SourceSansPro] text-sm disabled:opacity-50"
+                      style={{ backgroundColor: '#8B5A2B' }}
+                    >
+                      <FaEdit />
+                      Edit
+                    </button>
+                    <button
+                      onClick={() => handleDelete(collection.id)}
+                      disabled={loading}
+                      className="flex items-center gap-2 px-4 py-2 rounded-lg bg-red-600 text-white transition-all duration-300 hover:shadow-lg font-[SourceSansPro] text-sm disabled:opacity-50"
+                    >
+                      <FaTrash />
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+      )}
     </div>
   );
 }
