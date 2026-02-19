@@ -66,7 +66,7 @@ export default function Services() {
               Premium Products
             </h2>
             <Link
-              href="/admin/login"
+              href="/login"
               className="absolute top-0 right-0 flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full transition-all duration-300 hover:scale-110 group"
               style={{ backgroundColor: '#8B5A2B' }}
               title="Add new product"
