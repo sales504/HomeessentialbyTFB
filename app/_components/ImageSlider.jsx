@@ -27,6 +27,31 @@ export default function ImageSlider({ images = [], interval = 5000 }) {
       description: 'Modern elegance in every detail',
       button: 'Explore Collection',
     },
+    {
+      subtitle: 'Finely curated essentials for your home',
+      description: 'Modern elegance in every detail',
+      button: 'Explore Collection',
+    },
+    {
+      subtitle: 'Finely curated essentials for your home',
+      description: 'Modern elegance in every detail',
+      button: 'Explore Collection',
+    },
+    {
+      subtitle: 'Finely curated essentials for your home',
+      description: 'Modern elegance in every detail',
+      button: 'Explore Collection',
+    },
+    {
+      subtitle: 'Finely curated essentials for your home',
+      description: 'Modern elegance in every detail',
+      button: 'Explore Collection',
+    },
+    {
+      subtitle: 'Finely curated essentials for your home',
+      description: 'Modern elegance in every detail',
+      button: 'Explore Collection',
+    },
   ];
 
   const slideImages = images.length > 0 ? images : defaultImages;

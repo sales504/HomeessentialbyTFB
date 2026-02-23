@@ -15,7 +15,7 @@ export default function VideoShowcase({
   };
 
   return (
-    <div className="relative flex before:absolute before:bottom-0 before:left-3 before:h-64 before:w-3 before:bg-[#8B5A2B] after:absolute after:bottom-0 after:right-8 after:-top-7.5 after:w-3 after:-rotate-6 after:bg-[#8B5A2B]">
+    <div className="relative flex before:absolute before:bottom-0 before:left-1 sm:before:left-2 md:before:left-3 before:h-32 sm:before:h-40 md:before:h-52 lg:before:h-64 before:w-2 sm:before:w-2.5 md:before:w-3 before:bg-[#8B5A2B] after:absolute after:bottom-0 after:right-2 sm:after:right-4 md:after:right-6 lg:after:right-8 after:h-32 sm:after:h-40 md:after:h-52 lg:after:h-64 after:-top-2 sm:after:-top-3 md:after:-top-5 lg:after:-top-7.5 after:w-2 sm:after:w-2.5 md:after:w-3 after:-rotate-6 after:bg-[#8B5A2B]">
       <div className="relative m-auto w-4/5 aspect-video rounded-lg overflow-hidden shadow-xl">
         {!isPlaying ? (
           <>
@@ -40,8 +40,9 @@ export default function VideoShowcase({
             src={videoSrc}
             controls
             autoPlay
+            loop
+            playsInline
             className="w-full h-full object-contain"
-            onEnded={() => setIsPlaying(false)}
           >
             Your browser does not support the video tag.
           </video>

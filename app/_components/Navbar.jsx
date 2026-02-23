@@ -132,7 +132,7 @@ export default function Navbar() {
             className="font-americana uppercase text-sm tracking-wider font-medium py-3 px-4 rounded-lg transition-all duration-300 hover:bg-opacity-10 hover:bg-[#8B5A2B] hover:pl-6"
             style={{ color: '#8B5A2B' }}
           >
-            Services
+            Products
           </Link>
           <Link
             href="/contact"
