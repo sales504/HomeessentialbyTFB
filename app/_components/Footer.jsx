@@ -111,7 +111,7 @@ export default function Footer() {
               className="font-americana text-base uppercase tracking-wider mb-3"
               style={{ color: '#8B5A2B' }}
             >
-              Products
+              Collections
             </h4>
             <ul
               className="space-y-1.5 font-[SourceSansPro] text-sm"
