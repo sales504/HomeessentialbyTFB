@@ -22,10 +22,23 @@ export default function Products() {
     description: '',
     mediaUrl: '',
     mediaType: 'image',
+    category: 'Bed Linens',
   });
   const [imageFile, setImageFile] = useState(null);
   const [loading, setLoading] = useState(false);
   const [fetching, setFetching] = useState(true);
+
+  const categories = [
+    'Bed Linens',
+    'Ottoman',
+    'Table Linens',
+    'Floor Rugs',
+    'Cushions',
+    'Home Utilities',
+    'Towels',
+    'Kids Collection',
+    'other',
+  ];
 
   // Fetch products from Supabase on mount
   useEffect(() => {
@@ -142,6 +155,7 @@ export default function Products() {
             media_type: formData.mediaType,
             media_url: uploadResult.url,
             cloudinary_id: uploadResult.publicId,
+            categories: formData.category,
           },
         ])
         .select();
@@ -157,6 +171,7 @@ export default function Products() {
         description: '',
         mediaUrl: '',
         mediaType: 'image',
+        category: 'Bed Linens',
       });
       setImageFile(null);
       setIsAdding(false);
@@ -176,6 +191,7 @@ export default function Products() {
       description: product.description,
       mediaUrl: product.media_url || '',
       mediaType: product.media_type || 'image',
+      category: product.category || 'Bed Linens',
     });
     setEditingId(id);
   };
@@ -214,6 +230,7 @@ export default function Products() {
         description: formData.description,
         media_type: formData.mediaType,
         media_url: mediaUrl,
+        category: formData.category,
       };
 
       if (cloudinaryId) {
@@ -236,6 +253,7 @@ export default function Products() {
         description: '',
         mediaUrl: '',
         mediaType: 'image',
+        category: 'Bed Linens',
       });
       setImageFile(null);
       setEditingId(null);
@@ -287,6 +305,7 @@ export default function Products() {
       description: '',
       mediaUrl: '',
       mediaType: 'image',
+      category: 'Bed Linens',
     });
     setImageFile(null);
     setIsAdding(false);
@@ -372,6 +391,28 @@ export default function Products() {
                 placeholder="Product Description"
                 style={{ backgroundColor: '#F6F3EF' }}
               ></textarea>
+            </div>
+            <div>
+              <label
+                className="block font-[SourceSansPro] text-sm sm:text-base mb-2"
+                style={{ color: '#1E1E1E' }}
+              >
+                Category
+              </label>
+              <select
+                value={formData.category}
+                onChange={(e) =>
+                  setFormData({ ...formData, category: e.target.value })
+                }
+                className="w-full px-4 py-3 border-2 border-[#E8E2D9] rounded-lg focus:outline-none focus:border-[#8B5A2B] transition-colors font-[SourceSansPro]"
+                style={{ backgroundColor: '#F6F3EF' }}
+              >
+                {categories.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}
+                  </option>
+                ))}
+              </select>
             </div>
             <div>
               <label
@@ -486,6 +527,19 @@ export default function Products() {
                   >
                     {product.title}
                   </h3>
+                  {product.category && (
+                    <div className="mb-3">
+                      <span
+                        className="inline-block px-3 py-1 rounded-full text-xs font-[SourceSansPro] font-medium"
+                        style={{
+                          backgroundColor: '#E8E2D9',
+                          color: '#8B5A2B',
+                        }}
+                      >
+                        {product.category}
+                      </span>
+                    </div>
+                  )}
                   <p
                     className="font-[SourceSansPro] text-sm mb-4 line-clamp-2"
                     style={{ color: '#1E1E1E' }}

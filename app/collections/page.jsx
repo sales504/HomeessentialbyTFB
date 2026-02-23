@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { FaPlus } from 'react-icons/fa';
 import CTA from './_components/CTA';
 import { supabase } from '../../_Services/SupabaseClient';
@@ -108,11 +109,15 @@ export default function Collections() {
                   </p>
                 </div>
               ) : (
-                collections.map((item) => (
-                  <div
-                    key={item.id}
-                    className="group relative overflow-hidden rounded-lg shadow-lg transition-transform duration-300 hover:scale-[1.02]"
-                  >
+                collections.map((item) => {
+                  // Clean invisible Unicode characters from title
+                  const cleanedTitle = item.title.replace(/[\u200B-\u200D\uFEFF\u2060]/g, '').trim();
+                  return (
+                    <Link
+                      key={item.id}
+                      href={`/services?category=${encodeURIComponent(cleanedTitle)}`}
+                      className="group relative overflow-hidden rounded-lg shadow-lg transition-transform duration-300 hover:scale-[1.02] block cursor-pointer"
+                    >
                     {/* Media */}
                     <div className="relative aspect-square overflow-hidden">
                       {item.media_type === 'image' ? (
@@ -150,8 +155,9 @@ export default function Collections() {
                         {item.title}
                       </h3>
                     </div>
-                  </div>
-                ))
+                  </Link>
+                  );
+                })
               )}
             </div>
           )}

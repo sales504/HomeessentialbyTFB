@@ -1,8 +1,36 @@
-import Image from 'next/image';
+'use client';
+
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { FaShoppingCart, FaHeart } from 'react-icons/fa';
+import { supabase } from '../../../_Services/SupabaseClient';
 
 export default function Products() {
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchProducts();
+  }, []);
+
+  const fetchProducts = async () => {
+    try {
+      setLoading(true);
+      const { data, error } = await supabase
+        .from('products')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+
+      setProducts(data || []);
+    } catch (error) {
+      console.error('Error fetching products:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="w-full" style={{ backgroundColor: '#F6F3EF' }}>
       {/* Hero Section */}
@@ -53,85 +81,127 @@ export default function Products() {
             </p>
           </div>
 
+          {/* Loading State */}
+          {loading && (
+            <div className="flex items-center justify-center py-12">
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#8B5A2B]"></div>
+            </div>
+          )}
+
           {/* Products Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 md:gap-10">
-            {products.map((product) => (
-              <div
-                key={product.id}
-                className="group relative overflow-hidden rounded-lg shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-[1.02]"
-                style={{ backgroundColor: '#FFFFFF' }}
-              >
-                {/* Image Container */}
-                <div className="relative aspect-square overflow-hidden">
-                  <Image
-                    src={product.image}
-                    alt={product.title}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  {/* Hover Overlay */}
-                  <div
-                    className="absolute inset-0 opacity-0 group-hover:opacity-40 transition-opacity duration-500"
-                    style={{ backgroundColor: '#8B5A2B' }}
-                  ></div>
-
-                  {/* Action Buttons */}
-                  <div className="absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <button
-                      className="p-2 sm:p-3 rounded-full shadow-lg transition-transform hover:scale-110"
-                      style={{ backgroundColor: '#FFFFFF' }}
-                      aria-label="Add to wishlist"
-                    >
-                      <FaHeart
-                        className="text-base sm:text-lg"
-                        style={{ color: '#8B5A2B' }}
-                      />
-                    </button>
-                    <button
-                      className="p-2 sm:p-3 rounded-full shadow-lg transition-transform hover:scale-110"
-                      style={{ backgroundColor: '#8B5A2B' }}
-                      aria-label="Add to cart"
-                    >
-                      <FaShoppingCart className="text-white text-base sm:text-lg" />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div
-                  className="p-4 sm:p-6"
-                  style={{ backgroundColor: '#E8E2D9' }}
-                >
-                  {/* Title */}
-                  <h3
-                    className="font-americana text-lg sm:text-xl md:text-2xl mb-2 sm:mb-3"
-                    style={{ color: '#8B5A2B' }}
-                  >
-                    {product.title}
-                  </h3>
-
-                  {/* Description */}
-                  <p
-                    className="font-[SourceSansPro] text-sm sm:text-base leading-relaxed mb-3 sm:mb-4"
-                    style={{ color: '#1E1E1E' }}
-                  >
-                    {product.description}
+          {!loading && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 md:gap-10">
+              {products.length === 0 ? (
+                <div className="col-span-full text-center py-12">
+                  <p className="font-[SourceSansPro] text-gray-500 text-lg">
+                    No products available yet.
                   </p>
-
-                  {/* Button */}
-                  <div className="flex justify-center mt-2">
-                    <Link
-                      href={`/products/${product.id}`}
-                      className="px-4 py-2 sm:px-6 sm:py-2.5 text-white text-xs sm:text-sm font-[SourceSansPro] font-semibold uppercase tracking-wider rounded transition-all duration-300 hover:opacity-90"
-                      style={{ backgroundColor: '#8B5A2B' }}
-                    >
-                      View Details
-                    </Link>
-                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ) : (
+                products.map((product) => (
+                  <div
+                    key={product.id}
+                    className="group relative overflow-hidden rounded-lg shadow-lg transition-all duration-300 hover:shadow-2xl hover:scale-[1.02]"
+                    style={{ backgroundColor: '#FFFFFF' }}
+                  >
+                    {/* Image Container */}
+                    <div className="relative aspect-square overflow-hidden">
+                      {product.media_type === 'image' ? (
+                        <img
+                          src={product.media_url}
+                          alt={product.title}
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        />
+                      ) : (
+                        <video
+                          src={product.media_url}
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        />
+                      )}
+                      {/* Hover Overlay */}
+                      <div
+                        className="absolute inset-0 opacity-0 group-hover:opacity-40 transition-opacity duration-500"
+                        style={{ backgroundColor: '#8B5A2B' }}
+                      ></div>
+
+                      {/* Action Buttons */}
+                      <div className="absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <button
+                          className="p-2 sm:p-3 rounded-full shadow-lg transition-transform hover:scale-110"
+                          style={{ backgroundColor: '#FFFFFF' }}
+                          aria-label="Add to wishlist"
+                        >
+                          <FaHeart
+                            className="text-base sm:text-lg"
+                            style={{ color: '#8B5A2B' }}
+                          />
+                        </button>
+                        <button
+                          className="p-2 sm:p-3 rounded-full shadow-lg transition-transform hover:scale-110"
+                          style={{ backgroundColor: '#8B5A2B' }}
+                          aria-label="Add to cart"
+                        >
+                          <FaShoppingCart className="text-white text-base sm:text-lg" />
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Content */}
+                    <div
+                      className="p-4 sm:p-6"
+                      style={{ backgroundColor: '#E8E2D9' }}
+                    >
+                      {/* Title */}
+                      <h3
+                        className="font-americana text-lg sm:text-xl md:text-2xl mb-2 sm:mb-3"
+                        style={{ color: '#8B5A2B' }}
+                      >
+                        {product.title}
+                      </h3>
+
+                      {/* Category Badge */}
+                      {product.category && (
+                        <div className="mb-3">
+                          <span
+                            className="inline-block px-3 py-1 rounded-full text-xs sm:text-sm font-[SourceSansPro] font-medium"
+                            style={{
+                              backgroundColor: '#8B5A2B',
+                              color: '#F6F3EF',
+                            }}
+                          >
+                            {product.category}
+                          </span>
+                        </div>
+                      )}
+
+                      {/* Description */}
+                      <p
+                        className="font-[SourceSansPro] text-sm sm:text-base leading-relaxed mb-3 sm:mb-4"
+                        style={{ color: '#1E1E1E' }}
+                      >
+                        {product.description}
+                      </p>
+
+                      {/* Button */}
+                      <div className="flex justify-center mt-2">
+                        <Link
+                          href={`/products/${product.id}`}
+                          className="px-4 py-2 sm:px-6 sm:py-2.5 text-white text-xs sm:text-sm font-[SourceSansPro] font-semibold uppercase tracking-wider rounded transition-all duration-300 hover:opacity-90"
+                          style={{ backgroundColor: '#8B5A2B' }}
+                        >
+                          View Details
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          )}
         </div>
       </section>
 

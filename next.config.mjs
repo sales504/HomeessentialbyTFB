@@ -14,9 +14,14 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'res.cloudinary.com',
       },
+      {
+        protocol: 'https',
+        hostname: 'd33609liqwio9r.cloudfront.net',
+      },
     ],
     dangerouslyAllowSVG: true,
     contentDispositionType: 'attachment',
+    qualities: [75, 90],
   },
 };
 

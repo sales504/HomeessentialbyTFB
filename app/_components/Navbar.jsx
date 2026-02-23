@@ -25,9 +25,9 @@ export default function Navbar() {
               <Image
                 src="/Logo-tfb.png"
                 alt="The Furnishing Boutique"
-                width={55}
-                height={55}
-                className="object-contain transition-transform duration-300 group-hover:scale-105 md:w-[65px] md:h-[65px]"
+                width={65}
+                height={65}
+                className="object-contain transition-transform duration-300 group-hover:scale-105 w-[60px] h-[60px] sm:w-[70px] sm:h-[70px] md:w-[80px] md:h-[80px]"
               />
             </div>
             <div className="hidden sm:flex flex-col -translate-y-2">

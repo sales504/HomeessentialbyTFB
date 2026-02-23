@@ -1,28 +1,112 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { FaPlus } from 'react-icons/fa';
 import Process from './_components/Process';
 import { supabase } from '../../_Services/SupabaseClient';
 
 export default function Services() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [selectedCategory, setSelectedCategory] = useState('All');
+
+  const categories = [
+    'All',
+    'Bed Linens',
+    'Ottoman',
+    'Table Linens',
+    'Floor Rugs',
+    'Cushions',
+    'Home Utilities',
+    'Towels',
+    'Kids Collection',
+    'Others',
+  ];
+
+  // Read category from URL parameter
+  useEffect(() => {
+    const categoryFromUrl = searchParams.get('category');
+    if (categoryFromUrl) {
+      // Clean invisible Unicode characters
+      const cleanedParam = categoryFromUrl
+        .replace(/[\u200B-\u200D\uFEFF\u2060]/g, '')
+        .trim();
+
+      const matchedCategory = categories.find(
+        (cat) => cat.toLowerCase() === cleanedParam.toLowerCase(),
+      );
+      if (matchedCategory && matchedCategory !== selectedCategory) {
+        setSelectedCategory(matchedCategory);
+      } else if (!matchedCategory && selectedCategory !== 'All') {
+        setSelectedCategory('All');
+      }
+    } else if (selectedCategory !== 'All') {
+      setSelectedCategory('All');
+    }
+  }, [searchParams]);
 
   useEffect(() => {
     fetchProducts();
-  }, []);
+  }, [selectedCategory]);
+
+  const handleCategoryChange = (category) => {
+    setSelectedCategory(category);
+    // Clean invisible Unicode characters
+    const cleanedCategory = category
+      .replace(/[\u200B-\u200D\uFEFF\u2060]/g, '')
+      .trim();
+
+    if (category === 'All') {
+      router.push('/services');
+    } else {
+      router.push(`/services?category=${encodeURIComponent(cleanedCategory)}`);
+    }
+  };
 
   const fetchProducts = async () => {
     try {
       setLoading(true);
-      const { data, error } = await supabase
+
+      console.log('=== FETCH PRODUCTS ===');
+      console.log('Selected Category:', selectedCategory);
+
+      let query = supabase
         .from('products')
         .select('*')
         .order('created_at', { ascending: false });
 
-      if (error) throw error;
+      // Filter by category if not "All"
+      if (selectedCategory !== 'All') {
+        // Try to match with the cleaned category name
+        const cleanedCategory = selectedCategory
+          .replace(/[\u200B-\u200D\uFEFF\u2060]/g, '')
+          .trim();
+        console.log('Cleaned Category:', cleanedCategory);
+        console.log('Applying filter: categories =', cleanedCategory);
+
+        query = query.eq('categories', cleanedCategory);
+      }
+
+      const { data, error } = await query;
+
+      if (error) {
+        console.error('Supabase error:', error);
+        throw error;
+      }
+
+      console.log('Products returned:', data?.length || 0);
+
+      // Log first few products to see their categories
+      if (data && data.length > 0) {
+        console.log('Sample products with categories:');
+        data.slice(0, 3).forEach((p) => {
+          console.log(`- "${p.title}": categories = "${p.categories}"`);
+        });
+      }
 
       setProducts(data || []);
     } catch (error) {
@@ -75,12 +159,50 @@ export default function Services() {
             </Link>
             <div className="w-20 h-1 bg-[#8B5A2B] mx-auto mb-4 sm:mb-6"></div>
             <p
-              className="font-[SourceSansPro] text-base sm:text-lg md:text-xl leading-relaxed max-w-3xl mx-auto"
+              className="font-[SourceSansPro] text-base sm:text-lg md:text-xl leading-relaxed max-w-3xl mx-auto mb-6"
               style={{ color: '#1E1E1E' }}
             >
               Each product is carefully selected to bring warmth, elegance, and
               functionality to your home.
             </p>
+
+            {/* Filter Dropdown */}
+            <div className="flex justify-center items-center gap-3 mb-6">
+              <label
+                htmlFor="category-filter"
+                className="font-[SourceSansPro] text-sm sm:text-base font-medium"
+                style={{ color: '#8B5A2B' }}
+              >
+                Filter by Category:
+              </label>
+              <select
+                id="category-filter"
+                value={selectedCategory}
+                onChange={(e) => handleCategoryChange(e.target.value)}
+                className="px-4 py-2 sm:px-6 sm:py-3 rounded-lg font-[SourceSansPro] text-sm sm:text-base border-2 focus:outline-none focus:ring-2 focus:ring-opacity-50 transition-all cursor-pointer"
+                style={{
+                  backgroundColor: '#F6F3EF',
+                  borderColor: '#8B5A2B',
+                  color: '#8B5A2B',
+                }}
+              >
+                {categories.map((category) => (
+                  <option key={category} value={category}>
+                    {category}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {!loading && (
+              <p
+                className="font-[SourceSansPro] text-sm sm:text-base"
+                style={{ color: '#8B5A2B' }}
+              >
+                {products.length}{' '}
+                {products.length === 1 ? 'product' : 'products'} found
+              </p>
+            )}
           </div>
 
           {/* Loading State */}
@@ -96,7 +218,9 @@ export default function Services() {
               {products.length === 0 ? (
                 <div className="col-span-full text-center py-12">
                   <p className="font-[SourceSansPro] text-gray-500 text-lg">
-                    No products available yet.
+                    {selectedCategory === 'All'
+                      ? 'No products available yet.'
+                      : `No products found in ${selectedCategory}.`}
                   </p>
                 </div>
               ) : (
