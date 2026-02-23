@@ -2,6 +2,10 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
+// import HeroButton from './HeroButton';
+import PrimaryButton from './PrimaryButton';
+import Share from './Share';
+import Link from 'next/link';
 
 export default function ImageSlider({ images = [], interval = 5000 }) {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -14,6 +18,15 @@ export default function ImageSlider({ images = [], interval = 5000 }) {
     'https://d33609liqwio9r.cloudfront.net/2026-02-22T18:06:02.631Z-c4.png',
     'https://d33609liqwio9r.cloudfront.net/2026-02-22T18:07:52.640Z-c5.png',
     'https://d33609liqwio9r.cloudfront.net/2026-02-22T18:08:23.140Z-c6.png',
+  ];
+
+  // Content for each slide
+  const slideContent = [
+    {
+      subtitle: 'Finely curated essentials for your home',
+      description: 'Modern elegance in every detail',
+      button: 'Explore Collection',
+    },
   ];
 
   const slideImages = images.length > 0 ? images : defaultImages;
@@ -49,6 +62,41 @@ export default function ImageSlider({ images = [], interval = 5000 }) {
           </div>
         ))}
       </div>
+
+      {/* Content Overlay */}
+      <div className="absolute inset-0 flex items-center justify-center z-20">
+        {slideContent.map((content, index) => (
+          <div
+            key={index}
+            className={`absolute inset-0 flex flex-col items-center justify-center px-4 sm:px-6 md:px-8 transition-opacity duration-1000 ${
+              index === currentIndex ? 'opacity-100' : 'opacity-0'
+            }`}
+          >
+            {/* Content Background Fade */}
+            <div className="absolute inset-0 bg-black/30"></div>
+
+            {/* Text Content */}
+            <div className="relative z-10 text-center max-w-2xl">
+              <h2 className="font-americana text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl tracking-wider text-white mb-8 sm:mb-14 md:mb-20">
+                {content.subtitle}
+              </h2>
+              {content.description && (
+                <p className="font-[SourceSansPro] text-base sm:text-xl md:text-2xl text-white/90 mb-8 sm:mb-16">
+                  {content.description}
+                </p>
+              )}
+
+              {/* Button */}
+              <PrimaryButton>
+                <Link href="/collections">{content.button}</Link>
+              </PrimaryButton>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Share Component */}
+      <Share />
     </div>
   );
 }

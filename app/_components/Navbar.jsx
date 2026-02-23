@@ -25,20 +25,20 @@ export default function Navbar() {
               <Image
                 src="/Logo-tfb.png"
                 alt="The Furnishing Boutique"
-                width={65}
-                height={65}
-                className="object-contain transition-transform duration-300 group-hover:scale-105 w-[60px] h-[60px] sm:w-[70px] sm:h-[70px] md:w-[80px] md:h-[80px]"
+                width={55}
+                height={55}
+                className="object-contain transition-transform duration-300 group-hover:scale-105 sm:w-[60px] sm:h-[60px] md:w-[70px] md:h-[70px] lg:w-[75px] lg:h-[75px]"
               />
             </div>
             <div className="hidden sm:flex flex-col -translate-y-2">
               <span
-                className="font-americana uppercase text-sm md:text-base tracking-wide font-semibold"
+                className="font-americana uppercase text-sm md:text-base lg:text-lg tracking-wide font-semibold"
                 style={{ color: '#8B5A2B' }}
               >
                 The Furnishing Boutique
               </span>
               <span
-                className="font-americana text-[10px] md:text-xs tracking-widest opacity-80"
+                className="font-americana text-[10px] md:text-xs lg:text-sm tracking-widest opacity-80"
                 style={{ color: '#8B5A2B' }}
               >
                 Home Essentials
@@ -70,7 +70,7 @@ export default function Navbar() {
             className="relative font-americana uppercase text-sm tracking-wider font-medium transition-all duration-300 hover:scale-105 group"
             style={{ color: '#8B5A2B' }}
           >
-            Services
+            Products
             <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-current transition-all duration-300 group-hover:w-full" />
           </Link>
           <Link

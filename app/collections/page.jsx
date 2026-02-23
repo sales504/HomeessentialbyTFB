@@ -111,51 +111,53 @@ export default function Collections() {
               ) : (
                 collections.map((item) => {
                   // Clean invisible Unicode characters from title
-                  const cleanedTitle = item.title.replace(/[\u200B-\u200D\uFEFF\u2060]/g, '').trim();
+                  const cleanedTitle = item.title
+                    .replace(/[\u200B-\u200D\uFEFF\u2060]/g, '')
+                    .trim();
                   return (
                     <Link
                       key={item.id}
                       href={`/services?category=${encodeURIComponent(cleanedTitle)}`}
                       className="group relative overflow-hidden rounded-lg shadow-lg transition-transform duration-300 hover:scale-[1.02] block cursor-pointer"
                     >
-                    {/* Media */}
-                    <div className="relative aspect-square overflow-hidden">
-                      {item.media_type === 'image' ? (
-                        <img
-                          src={item.media_url}
-                          alt={item.title}
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                        />
-                      ) : (
-                        <video
-                          src={item.media_url}
-                          autoPlay
-                          muted
-                          loop
-                          playsInline
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                        />
-                      )}
-                      {/* Overlay */}
-                      <div
-                        className="absolute inset-0 opacity-0 group-hover:opacity-70 transition-opacity duration-500"
-                        style={{ backgroundColor: '#8B5A2B' }}
-                      ></div>
-                    </div>
+                      {/* Media */}
+                      <div className="relative aspect-square overflow-hidden">
+                        {item.media_type === 'image' ? (
+                          <img
+                            src={item.media_url}
+                            alt={item.title}
+                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                          />
+                        ) : (
+                          <video
+                            src={item.media_url}
+                            autoPlay
+                            muted
+                            loop
+                            playsInline
+                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                          />
+                        )}
+                        {/* Overlay */}
+                        <div
+                          className="absolute inset-0 opacity-0 group-hover:opacity-70 transition-opacity duration-500"
+                          style={{ backgroundColor: '#8B5A2B' }}
+                        ></div>
+                      </div>
 
-                    {/* Content */}
-                    <div
-                      className="p-4 sm:p-6"
-                      style={{ backgroundColor: '#E8E2D9' }}
-                    >
-                      <h3
-                        className="font-americana text-lg sm:text-xl md:text-2xl mb-2 sm:mb-3"
-                        style={{ color: '#8B5A2B' }}
+                      {/* Content */}
+                      <div
+                        className="p-4 sm:p-6"
+                        style={{ backgroundColor: '#E8E2D9' }}
                       >
-                        {item.title}
-                      </h3>
-                    </div>
-                  </Link>
+                        <h3
+                          className="font-americana text-lg sm:text-xl md:text-2xl mb-2 sm:mb-3"
+                          style={{ color: '#8B5A2B' }}
+                        >
+                          {item.title}
+                        </h3>
+                      </div>
+                    </Link>
                   );
                 })
               )}
