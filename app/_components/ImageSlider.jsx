@@ -112,7 +112,7 @@ export default function ImageSlider({ images = [], interval = 5000 }) {
                 {content.subtitle}
               </h2>
               {content.description && (
-                <p className="font-source text-base sm:text-xl md:text-2xl text-white/90 mb-8 sm:mb-16">
+                <p className="playfair italic font-light text-base sm:text-xl md:text-2xl text-white/90 mb-8 sm:mb-16">
                   {content.description}
                 </p>
               )}
