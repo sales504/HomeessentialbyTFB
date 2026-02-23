@@ -90,7 +90,7 @@ export default function Footer() {
                   className="font-[SourceSansPro] text-sm transition-opacity duration-300 hover:opacity-70"
                   style={{ color: '#1E1E1E' }}
                 >
-                  Services
+                  Products
                 </Link>
               </li>
               <li>
@@ -117,13 +117,14 @@ export default function Footer() {
               className="space-y-1.5 font-[SourceSansPro] text-sm"
               style={{ color: '#1E1E1E' }}
             >
-              <li>Bedsheets</li>
+              <li>Floor rugs</li>
               <li>Cushions</li>
               <li>Table linen</li>
-              <li>Kitchen linen</li>
-              <li>Bed linen</li>
+              <li>Home utilities</li>
+              <li>Bed linens</li>
               <li>Towels</li>
-              <li>Blankets</li>
+              <li>Ottoman</li>
+              <li>⁠Kids collection</li>
             </ul>
           </div>
 

@@ -25,31 +25,37 @@ export default function ImageSlider({ images = [], interval = 5000 }) {
     {
       subtitle: 'Finely curated essentials for your home',
       description: 'Modern elegance in every detail',
+      subdescription: 'A touch of luxury in everything we create',
       button: 'Explore Collection',
     },
     {
       subtitle: 'Finely curated essentials for your home',
       description: 'Modern elegance in every detail',
+      subdescription: 'A touch of luxury in everything we create',
       button: 'Explore Collection',
     },
     {
       subtitle: 'Finely curated essentials for your home',
       description: 'Modern elegance in every detail',
+      subdescription: 'A touch of luxury in everything we create',
       button: 'Explore Collection',
     },
     {
       subtitle: 'Finely curated essentials for your home',
       description: 'Modern elegance in every detail',
+      subdescription: 'A touch of luxury in everything we create',
       button: 'Explore Collection',
     },
     {
       subtitle: 'Finely curated essentials for your home',
       description: 'Modern elegance in every detail',
+      subdescription: 'A touch of luxury in everything we create',
       button: 'Explore Collection',
     },
     {
       subtitle: 'Finely curated essentials for your home',
       description: 'Modern elegance in every detail',
+      subdescription: 'A touch of luxury in everything we create',
       button: 'Explore Collection',
     },
   ];
@@ -106,10 +112,15 @@ export default function ImageSlider({ images = [], interval = 5000 }) {
                 {content.subtitle}
               </h2>
               {content.description && (
-                <p className="font-[SourceSansPro] text-base sm:text-xl md:text-2xl text-white/90 mb-8 sm:mb-16">
+                <p className="font-source text-base sm:text-xl md:text-2xl text-white/90 mb-8 sm:mb-16">
                   {content.description}
                 </p>
               )}
+
+              <div className="w-16 h-px bg-white/60 mx-auto mb-6" />
+              <p className="cormorant font-light md:text-xl sm:text-lg text-md tracking-widest opacity-85 mb-10 text-white/90">
+                {content.subdescription}
+              </p>
 
               {/* Button */}
               <PrimaryButton>

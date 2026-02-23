@@ -90,7 +90,7 @@ const ContactInfo = () => {
           className="font-[SourceSansPro] text-sm sm:text-base leading-relaxed"
           style={{ color: '#1E1E1E' }}
         >
-          Monday - Saturday: 9:00 AM - 6:00 PM
+          Monday - Saturday: 9:00 AM - 7:00 PM
           <br />
           Sunday: Closed
         </p>
