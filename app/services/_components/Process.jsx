@@ -24,7 +24,7 @@ const Process = () => {
             {
               step: '02',
               title: 'Selection',
-              description: 'Browse our collection or design custom pieces.',
+              description: 'Browse our collections.',
             },
             {
               step: '03',

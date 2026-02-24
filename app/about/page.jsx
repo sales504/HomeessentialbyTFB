@@ -45,7 +45,7 @@ export default function About() {
               className="font-americana text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-wide mb-4"
               style={{ color: '#8B5A2B' }}
             >
-              Craftsmanship in Motion
+              Crafted Beyond Ordinary
             </h2>
             <div className="w-20 h-1 bg-[#8B5A2B] mx-auto"></div>
           </div>

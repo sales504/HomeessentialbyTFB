@@ -119,7 +119,7 @@ export default function Footer() {
             >
               <li>Floor rugs</li>
               <li>Cushions</li>
-              <li>Table linen</li>
+              <li>Table linens</li>
               <li>Home utilities</li>
               <li>Bed linens</li>
               <li>Towels</li>

@@ -27,7 +27,7 @@ export default function Navbar() {
                 alt="The Furnishing Boutique"
                 width={55}
                 height={55}
-                className="object-contain transition-transform duration-300 group-hover:scale-105 sm:w-[60px] sm:h-[60px] md:w-[70px] md:h-[70px] lg:w-[75px] lg:h-[75px]"
+                className="object-contain transition-transform duration-300 group-hover:scale-105  sm:w-[70px] md:h-[70px] lg:w-[75px] lg:h-[75px]"
               />
             </div>
             <div className="hidden sm:flex flex-col -translate-y-2">
