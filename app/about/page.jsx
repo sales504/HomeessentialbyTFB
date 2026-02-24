@@ -51,7 +51,7 @@ export default function About() {
           </div>
           <VideoShowcase
             imageSrc="https://d33609liqwio9r.cloudfront.net/2026-02-19T15:46:55.327Z-WhatsApp%20Image%202026-02-17%20at%2016.06.02.jpeg"
-            videoSrc="/hero.mp4"
+            videoSrc="/ad.mp4"
             altText="TFB Craftsmanship Showcase"
           />
         </div>

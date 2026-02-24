@@ -11,7 +11,7 @@ const DEFAULT_CATEGORIES = [
   'All',
   'Bed Linens',
   'Ottoman',
-  'Table Linens',
+  'Table linens',
   'Floor Rugs',
   'Cushions',
   'Home Utilities',

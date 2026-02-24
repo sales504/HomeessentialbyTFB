@@ -20,14 +20,14 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         {/* Left Side - Logo */}
         <div className="flex items-center gap-3">
-          <Link href="/" className="flex items-center gap-1 group">
+          <Link href="/" className="flex md:items-center gap-1 group">
             <div className="relative">
               <Image
                 src="/Logo-tfb.png"
                 alt="The Furnishing Boutique"
-                width={55}
-                height={55}
-                className="object-contain transition-transform duration-300 group-hover:scale-105  sm:w-[70px] md:h-[70px] lg:w-[75px] lg:h-[75px]"
+                width={70}
+                height={70}
+                className="object-contain transition-transform md:translate-y-0 translate-y-1  duration-300 group-hover:scale-105  sm:w-[70px] md:h-[70px] lg:w-[80px] lg:h-[80px]"
               />
             </div>
             <div className="hidden sm:flex flex-col -translate-y-2">
