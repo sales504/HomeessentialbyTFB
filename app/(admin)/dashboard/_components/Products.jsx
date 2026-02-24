@@ -31,7 +31,7 @@ export default function Products() {
   const categories = [
     'Bed Linens',
     'Ottoman',
-    'Table Linens',
+    'Table linens',
     'Floor Rugs',
     'Cushions',
     'Home Utilities',
@@ -186,13 +186,21 @@ export default function Products() {
 
   const handleEdit = (id) => {
     const product = products.find((p) => p.id === id);
+
+    if (!product) {
+      toast.error('Product not found');
+      return;
+    }
+
     setFormData({
-      title: product.title,
-      description: product.description,
+      title: product.title || '',
+      description: product.description || '',
       mediaUrl: product.media_url || '',
       mediaType: product.media_type || 'image',
-      category: product.category || 'Bed Linens',
+      category: product.categories || 'Bed Linens',
     });
+    setImageFile(null);
+    setIsAdding(false);
     setEditingId(id);
   };
 
@@ -230,7 +238,7 @@ export default function Products() {
         description: formData.description,
         media_type: formData.mediaType,
         media_url: mediaUrl,
-        category: formData.category,
+        categories: formData.category,
       };
 
       if (cloudinaryId) {
@@ -527,7 +535,7 @@ export default function Products() {
                   >
                     {product.title}
                   </h3>
-                  {product.category && (
+                  {product.categories && (
                     <div className="mb-3">
                       <span
                         className="inline-block px-3 py-1 rounded-full text-xs font-[SourceSansPro] font-medium"
@@ -536,7 +544,7 @@ export default function Products() {
                           color: '#8B5A2B',
                         }}
                       >
-                        {product.category}
+                        {product.categories}
                       </span>
                     </div>
                   )}

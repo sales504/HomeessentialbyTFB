@@ -110,14 +110,10 @@ export default function Collections() {
                 </div>
               ) : (
                 collections.map((item) => {
-                  // Clean invisible Unicode characters from title
-                  const cleanedTitle = item.title
-                    .replace(/[\u200B-\u200D\uFEFF\u2060]/g, '')
-                    .trim();
                   return (
                     <Link
                       key={item.id}
-                      href={`/services?category=${encodeURIComponent(cleanedTitle)}`}
+                      href={`/services?category=${encodeURIComponent(item.title)}`}
                       className="group relative overflow-hidden rounded-lg shadow-lg transition-transform duration-300 hover:scale-[1.02] block cursor-pointer"
                     >
                       {/* Media */}

@@ -7,13 +7,27 @@ import { FaPlus } from 'react-icons/fa';
 import Process from './_components/Process';
 import { supabase } from '../../_Services/SupabaseClient';
 
+const DEFAULT_CATEGORIES = [
+  'All',
+  'Bed Linens',
+  'Ottoman',
+  'Table Linens',
+  'Floor Rugs',
+  'Cushions',
+  'Home Utilities',
+  'Towels',
+  'Kids Collection',
+  'Others',
+];
+
 export default function ServicesClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const [categories, setCategories] = useState(['All']);
+  const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
+  const [categoriesLoaded, setCategoriesLoaded] = useState(false);
 
   // Fetch categories from collections table
   useEffect(() => {
@@ -26,50 +40,63 @@ export default function ServicesClient() {
 
         if (error) throw error;
 
-        const categoryTitles = data.map((item) => item.title);
-        setCategories(['All', ...categoryTitles]);
+        if (data && data.length > 0) {
+          // Clean invisible characters from ALL categories
+          const categoryTitles = data.map((item) =>
+            item.title.replace(/[\u200B-\u200D\uFEFF\u2060]/g, '').trim(),
+          );
+
+          setCategories(['All', ...categoryTitles]);
+        } else {
+          setCategories(DEFAULT_CATEGORIES);
+        }
       } catch (error) {
-        console.error('Error fetching categories:', error);
-        // Fallback to default categories
-        setCategories([
-          'All',
-          'Bed Linens',
-          'Ottoman',
-          'Table Linens',
-          'Floor Rugs',
-          'Cushions',
-          'Home Utilities',
-          'Towels',
-          'Kids Collection',
-          'Others',
-        ]);
+        setCategories(DEFAULT_CATEGORIES);
+      } finally {
+        setCategoriesLoaded(true);
       }
     };
 
     fetchCategories();
   }, []);
 
-  // Read category from URL parameter
+  // Read category from URL parameter (only after categories are loaded)
   useEffect(() => {
+    // Only process if categories have been loaded
+    if (!categoriesLoaded) return;
+
     const categoryFromUrl = searchParams.get('category');
+
     if (categoryFromUrl) {
-      // Clean invisible Unicode characters
+      // Clean invisible Unicode characters and extra spaces
       const cleanedParam = categoryFromUrl
         .replace(/[\u200B-\u200D\uFEFF\u2060]/g, '')
-        .trim();
+        .trim()
+        .toLowerCase();
 
+      // Find exact match (case-insensitive)
       const matchedCategory = categories.find(
-        (cat) => cat.toLowerCase() === cleanedParam.toLowerCase(),
+        (cat) => cat.toLowerCase() === cleanedParam,
       );
-      if (matchedCategory && matchedCategory !== selectedCategory) {
-        setSelectedCategory(matchedCategory);
-      } else if (!matchedCategory && selectedCategory !== 'All') {
+
+      if (matchedCategory) {
+        if (matchedCategory !== selectedCategory) {
+          setSelectedCategory(matchedCategory);
+        }
+      } else {
+        // No match found, show all
+
+        if (selectedCategory !== 'All') {
+          setSelectedCategory('All');
+        }
+      }
+    } else {
+      // No URL parameter, default to All
+      if (selectedCategory !== 'All') {
         setSelectedCategory('All');
       }
-    } else if (selectedCategory !== 'All') {
-      setSelectedCategory('All');
     }
-  }, [searchParams, categories]);
+  }, [searchParams, categories, categoriesLoaded]);
 
   useEffect(() => {
     fetchProducts();
@@ -93,9 +120,6 @@ export default function ServicesClient() {
     try {
       setLoading(true);
 
-      console.log('=== FETCH PRODUCTS ===');
-      console.log('Selected Category:', selectedCategory);
-
       let query = supabase
         .from('products')
         .select('*')
@@ -103,36 +127,20 @@ export default function ServicesClient() {
 
       // Filter by category if not "All"
       if (selectedCategory !== 'All') {
-        // Try to match with the cleaned category name
-        const cleanedCategory = selectedCategory
-          .replace(/[\u200B-\u200D\uFEFF\u2060]/g, '')
-          .trim();
-        console.log('Cleaned Category:', cleanedCategory);
-        console.log('Applying filter: categories =', cleanedCategory);
-
-        query = query.eq('categories', cleanedCategory);
+        query = query.eq('categories', selectedCategory);
       }
 
       const { data, error } = await query;
 
       if (error) {
-        console.error('Supabase error:', error);
         throw error;
       }
 
-      console.log('Products returned:', data?.length || 0);
-
-      // Log first few products to see their categories
-      if (data && data.length > 0) {
-        console.log('Sample products with categories:');
-        data.slice(0, 3).forEach((p) => {
-          console.log(`- "${p.title}": categories = "${p.categories}"`);
-        });
-      }
-
+      // Log ALL products to verify data
       setProducts(data || []);
     } catch (error) {
       console.error('Error fetching products:', error);
+      setProducts([]);
     } finally {
       setLoading(false);
     }
