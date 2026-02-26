@@ -92,7 +92,7 @@ export default function Dashboard() {
       >
         <div className="h-full flex flex-col">
           {/* Logo */}
-          <div className="p-6 border-b border-white/20">
+          <div className="p-6 text-right md:text-center border-b border-white/20">
             <h1 className="font-americana text-2xl text-white tracking-wide">
               TFB Admin
             </h1>

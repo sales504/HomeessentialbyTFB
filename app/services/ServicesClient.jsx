@@ -104,7 +104,7 @@ export default function ServicesClient() {
 
   const handleCategoryChange = (category) => {
     setSelectedCategory(category);
-    // Clean invisible Unicode characters
+
     const cleanedCategory = category
       .replace(/[\u200B-\u200D\uFEFF\u2060]/g, '')
       .trim();
