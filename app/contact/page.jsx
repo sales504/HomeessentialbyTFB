@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import emailjs from '@emailjs/browser';
 
 import ContactInfo from './_components/ContactInfo';
 import ContactForm from './_components/ContactForm';
@@ -12,11 +13,52 @@ export default function Contact() {
     phone: '',
     message: '',
   });
+  const [loading, setLoading] = useState(false);
+  const [successMessage, setSuccessMessage] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
+
+  // 🔹 EmailJS Config
+  const SERVICE_ID = 'service_zi5wiqo';
+  const TEMPLATE_ID = 'template_1zbt6du';
+  const PUBLIC_KEY = 'h5ouwrqQWpVV6d8j-';
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Handle form submission
-    console.log('Form submitted:', formData);
+    setLoading(true);
+    setSuccessMessage('');
+    setErrorMessage('');
+
+    // 🔹 Template Params (Edit according to your EmailJS template)
+    const templateParams = {
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      message: formData.message,
+    };
+
+    // 🔹 Send Email
+    emailjs
+      .send(SERVICE_ID, TEMPLATE_ID, templateParams, PUBLIC_KEY)
+      .then(() => {
+        console.log('✅ Message sent successfully');
+        setSuccessMessage(
+          '✅ Message sent successfully! We will get back to you soon.',
+        );
+
+        // Reset form state
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          message: '',
+        });
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error('❌ EmailJS Error:', error);
+        setErrorMessage('❌ Message not sent. Please try again later.');
+        setLoading(false);
+      });
   };
 
   const handleChange = (e) => {
@@ -59,6 +101,9 @@ export default function Contact() {
               formData={formData}
               handleChange={handleChange}
               handleSubmit={handleSubmit}
+              loading={loading}
+              successMessage={successMessage}
+              errorMessage={errorMessage}
             />
           </div>
         </div>

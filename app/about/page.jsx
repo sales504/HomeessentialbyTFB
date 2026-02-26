@@ -4,6 +4,41 @@ import Story from './_components/Story';
 import VideoShowcase from '../_components/VideoShowcase';
 // import Testimonial from './_components/Testimonial';
 
+export const metadata = {
+  title: 'About The Furnishing Boutique by Parul | Our Story & Values',
+  description:
+    'Learn about The Furnishing Boutique by Parul. A modern home decor brand dedicated to luxury home essentials, elegant design, and comfortable living. Based in Panipat, serving India.',
+  keywords: [
+    'Home Essentials by TFB',
+    'The Furnishing Boutique',
+    'about TFB',
+    'home decor brand',
+    'luxury home essentials',
+    'Parul boutique',
+    'Panipat home brand',
+    'modern design home',
+    'home styling philosophy',
+    'premium home furnishings',
+    'elegant home accessories',
+  ],
+  openGraph: {
+    title: 'About The Furnishing Boutique by Parul',
+    description:
+      'Discover our journey bringing luxury home essentials and modern elegance to homes across India.',
+    url: 'https://homeessentialsbytfb.com/about',
+    type: 'website',
+    locale: 'en_IN',
+    images: [
+      {
+        url: 'https://d33609liqwio9r.cloudfront.net/2026-02-26T07:42:54.496Z-Logo-tfb.png',
+        width: 1200,
+        height: 630,
+        alt: 'The Furnishing Boutique - Our Story',
+      },
+    ],
+  },
+};
+
 export default function About() {
   return (
     <div className="w-full" style={{ backgroundColor: '#F6F3EF' }}>

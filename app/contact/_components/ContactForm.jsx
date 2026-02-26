@@ -1,6 +1,13 @@
 import React from 'react';
 
-const ContactForm = ({ handleChange, handleSubmit, formData }) => {
+const ContactForm = ({
+  handleChange,
+  handleSubmit,
+  formData,
+  loading,
+  successMessage,
+  errorMessage,
+}) => {
   return (
     <>
       <div
@@ -13,6 +20,35 @@ const ContactForm = ({ handleChange, handleSubmit, formData }) => {
         >
           Send Us a Message
         </h2>
+
+        {/* Success Message */}
+        {successMessage && (
+          <div
+            className="mb-6 p-4 rounded text-sm sm:text-base"
+            style={{
+              backgroundColor: '#d4edda',
+              color: '#155724',
+              border: '1px solid #c3e6cb',
+            }}
+          >
+            {successMessage}
+          </div>
+        )}
+
+        {/* Error Message */}
+        {errorMessage && (
+          <div
+            className="mb-6 p-4 rounded text-sm sm:text-base"
+            style={{
+              backgroundColor: '#f8d7da',
+              color: '#721c24',
+              border: '1px solid #f5c6cb',
+            }}
+          >
+            {errorMessage}
+          </div>
+        )}
+
         <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
           <div>
             <label
@@ -95,13 +131,14 @@ const ContactForm = ({ handleChange, handleSubmit, formData }) => {
 
           <button
             type="submit"
-            className="w-full sm:w-auto px-8 sm:px-12 py-3 sm:py-4 font-americana uppercase text-sm sm:text-base tracking-wider transition-all duration-300 hover:opacity-80"
+            disabled={loading}
+            className="w-full sm:w-auto px-8 sm:px-12 py-3 sm:py-4 font-americana uppercase text-sm sm:text-base tracking-wider transition-all duration-300 hover:opacity-80 disabled:opacity-60 disabled:cursor-not-allowed"
             style={{
               backgroundColor: '#8B5A2B',
               color: '#F6F3EF',
             }}
           >
-            Send Message
+            {loading ? 'Sending...' : 'Send Message'}
           </button>
         </form>
       </div>
