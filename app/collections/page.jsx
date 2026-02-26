@@ -13,26 +13,28 @@ export default function Collections() {
   const router = useRouter();
 
   useEffect(() => {
+    const fetchCollections = async () => {
+      try {
+        setLoading(true);
+        const { data, error } = await supabase
+          .from('collections')
+          .select('*')
+          .order('created_at', { ascending: false });
+
+        if (error) {
+          console.error(error);
+        } else {
+          setCollections(data || []);
+        }
+      } catch (error) {
+        console.error('Error fetching collections:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
     fetchCollections();
   }, []);
-
-  const fetchCollections = async () => {
-    try {
-      setLoading(true);
-      const { data, error } = await supabase
-        .from('collections')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (error) throw error;
-
-      setCollections(data || []);
-    } catch (error) {
-      console.error('Error fetching collections:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   return (
     <div className="w-full" style={{ backgroundColor: '#F6F3EF' }}>
