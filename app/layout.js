@@ -18,6 +18,9 @@ export const metadata = {
   title: 'The Furnishing Boutique by Parul | Premium Home Essentials & Decor',
   description:
     'Discover luxury home essentials from The Furnishing Boutique by Parul. Premium bedspreads, towels, rugs, table linens & home accents. Shop modern home decor in Panipat.',
+  // icons: {
+  //   icon: '/favicon.ico',
+  // },
   keywords: [
     'home essentials',
     'The Furnishing Boutique',
