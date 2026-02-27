@@ -99,8 +99,10 @@ export default function ServicesClient() {
   }, [searchParams, categories, categoriesLoaded]);
 
   useEffect(() => {
-    fetchProducts();
-  }, [selectedCategory]);
+    if (categoriesLoaded) {
+      fetchProducts();
+    }
+  }, [selectedCategory, categoriesLoaded]);
 
   const handleCategoryChange = (category) => {
     setSelectedCategory(category);

@@ -24,7 +24,15 @@ export default function Collections() {
         if (error) {
           console.error(error);
         } else {
-          setCollections(data || []);
+          // Clean invisible Unicode characters from titles
+          const cleanedData = (data || []).map((item) => ({
+            ...item,
+            title:
+              typeof item.title === 'string'
+                ? item.title.replace(/[\u200B-\u200D\uFEFF\u2060]/g, '').trim()
+                : item.title,
+          }));
+          setCollections(cleanedData);
         }
       } catch (error) {
         console.error('Error fetching collections:', error);
@@ -33,7 +41,8 @@ export default function Collections() {
       }
     };
 
-    fetchCollections();
+    // Only fetch if supabase is defined
+    if (supabase) fetchCollections();
   }, []);
 
   return (
@@ -112,10 +121,15 @@ export default function Collections() {
                 </div>
               ) : (
                 collections.map((item) => {
+                  // Clean invisible Unicode characters from title for link
+                  const cleanTitle =
+                    typeof item.title === 'string'
+                      ? item.title.replace(/[\u200B-\u200D\uFEFF\u2060]/g, '').trim()
+                      : item.title;
                   return (
                     <Link
                       key={item.id}
-                      href={`/services?category=${encodeURIComponent(item.title)}`}
+                      href={`/services?category=${encodeURIComponent(cleanTitle)}`}
                       className="group relative overflow-hidden rounded-lg shadow-lg transition-transform duration-300 hover:scale-[1.02] block cursor-pointer"
                     >
                       {/* Media */}
