@@ -22,7 +22,7 @@ export default function Philosophy() {
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(to right, rgba(139, 90, 43, 0.95) 0%, rgba(139, 90, 43, 0.85) 50%, rgba(139, 90, 43, 0.3) 100%)',
+            'linear-gradient(to right, rgba(139, 90, 43, 0.6) 0%, rgba(139, 90, 43, 0.5) 50%, rgba(139, 90, 43, 0.2) 100%)',
         }}
       ></div>
 
