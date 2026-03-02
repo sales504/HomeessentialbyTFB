@@ -12,36 +12,31 @@ export default function Testimonial() {
   const testimonials = [
     {
       id: 1,
-      name: 'Mr. Yogendra Singh',
-      role: 'Interior Designer',
+      name: 'Mrs. Priti Verma',
       rating: 5,
       text: 'The quality of TFB products is exceptional. Every piece we ordered exceeded our expectations. The attention to detail and craftsmanship is evident in every stitch. Our clients absolutely love the transformations!',
     },
     {
       id: 2,
-      name: 'Mr. Vijay Kumar',
-      role: 'Homeowner',
+      name: 'Mrs. Kavita Sharma',
       rating: 5,
       text: 'TFB transformed our bedroom completely. The luxury bedsheets are incredibly soft and the cushions add the perfect touch of elegance. Worth every penny! The customer service was outstanding too.',
     },
     {
       id: 3,
-      name: 'Mr. Rahul Verma',
-      role: 'Boutique Hotel Owner',
+      name: 'Mrs. Radhika Singh',
       rating: 5,
       text: 'We furnished our entire boutique hotel with TFB products. Our guests constantly compliment the quality and comfort. The investment has paid off tremendously in positive reviews and repeat bookings.',
     },
     {
       id: 4,
       name: 'Mrs. Anjali Mehta',
-      role: 'Property Developer',
       rating: 5,
       text: 'As a developer, I need reliable suppliers who deliver on time and quality. TFB has been an excellent partner for all our luxury residential projects. Their products add tremendous value to our properties.',
     },
     {
       id: 5,
-      name: 'Mr. Arjun Dutta',
-      role: 'Home Stylist',
+      name: 'Mrs. Sunita Rao',
       rating: 5,
       text: 'TFB is my go-to source for premium home furnishings. Their collection is stunning and the quality is unmatched. My clients are always thrilled with the results. Highly recommend to anyone looking for luxury home textiles!',
     },
@@ -129,12 +124,6 @@ export default function Testimonial() {
               >
                 {currentTestimonial.name}
               </h3>
-              <p
-                className="font-[SourceSansPro] text-xs sm:text-sm uppercase tracking-wide"
-                style={{ color: '#6D6D6D' }}
-              >
-                {currentTestimonial.role}
-              </p>
             </div>
 
             {/* Navigation */}

@@ -29,7 +29,7 @@ const ContactInfo = () => {
               className="font-[SourceSansPro] text-sm sm:text-base leading-relaxed"
               style={{ color: '#1E1E1E' }}
             >
-              Panipat, Haryana
+              G3, old industrial area, Panipat, Haryana
               <br />
               India
             </p>

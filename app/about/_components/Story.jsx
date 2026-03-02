@@ -43,7 +43,7 @@ const Story = () => {
             className="font-americana text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-wide leading-tight"
             style={{ color: '#8B5A2B' }}
           >
-            About Us
+            Who we are?
           </h2>
           <div className="w-20 h-1 bg-[#8B5A2B] mx-auto 2xl:mx-0"></div>
 

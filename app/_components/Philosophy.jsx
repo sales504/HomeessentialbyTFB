@@ -11,7 +11,7 @@ export default function Philosophy() {
         className="absolute inset-0 bg-cover bg-center md:bg-right bg-no-repeat"
         style={{
           backgroundImage:
-            'url("https://d33609liqwio9r.cloudfront.net/2026-02-15T13:46:19.107Z-elegant-modern-room-with-cozy-sofa-design-generated-by-ai.jpg")',
+            'url("https://d33609liqwio9r.cloudfront.net/2026-03-02T10:24:33.610Z-banner%20tfb.jpeg")',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}

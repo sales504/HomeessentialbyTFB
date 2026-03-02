@@ -18,18 +18,21 @@ const Process = () => {
           {[
             {
               step: '01',
-              title: 'Consultation',
-              description: 'Share your vision and requirements with our team.',
+              title: 'Explore Collection',
+              description:
+                'Browse our curated range of elegant home decor pieces and find what suits your space.',
             },
             {
               step: '02',
-              title: 'Selection',
-              description: 'Browse our collections and find your style.',
+              title: 'Send Your Inquiry',
+              description:
+                'Reach out through our Contact Form or WhatsApp to check availability and pricing.',
             },
             {
               step: '03',
-              title: 'Delivery',
-              description: 'Receive your furnishings with professional setup.',
+              title: 'Order Confirmation & Delivery',
+              description:
+                'Once confirmed, we carefully pack and deliver your selected décor items to your doorstep.',
             },
           ].map((item, index) => (
             <div key={index} className="text-center">

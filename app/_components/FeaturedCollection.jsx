@@ -22,7 +22,7 @@ export default function FeaturedCollection() {
     },
     {
       id: 3,
-      title: 'Elegant linen',
+      title: 'Elegant Table linens',
       image:
         'https://d33609liqwio9r.cloudfront.net/2026-02-19T15:25:21.868Z-WhatsApp%20Image%202026-02-17%20at%2016.05.59%20(1).jpeg',
       link: '/collections',

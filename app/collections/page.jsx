@@ -44,14 +44,14 @@ export default function Collections() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              'url("https://d33609liqwio9r.cloudfront.net/2026-02-15T13:46:19.107Z-elegant-modern-room-with-cozy-sofa-design-generated-by-ai.jpg")',
+              'url("https://d33609liqwio9r.cloudfront.net/2026-03-02T10:24:33.610Z-banner%20tfb.jpeg")',
           }}
         ></div>
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(to right, rgba(139, 90, 43, 0.95) 0%, rgba(139, 90, 43, 0.85) 50%, rgba(139, 90, 43, 0.3) 100%)',
+              'linear-gradient(to right, rgba(139, 90, 43, 0.6) 0%, rgba(139, 90, 43, 0.5) 50%, rgba(139, 90, 43, 0.2) 100%)',
           }}
         ></div>
         <div className="relative z-10 flex items-center justify-center h-full px-4 sm:px-6 md:px-8">

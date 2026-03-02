@@ -19,8 +19,8 @@ const CTA = () => {
           className="font-[SourceSansPro] text-base sm:text-lg md:text-xl leading-relaxed"
           style={{ color: '#1E1E1E' }}
         >
-          We offer custom solutions tailored to your specific needs. Get in
-          touch with us today.
+          We’re here to help you make the right choice. Get in touch with us
+          today.
         </p>
         <div className="pt-2 sm:pt-4">
           <div className="pt-4 sm:pt-6 animate-slideUp animate-delay-800">
