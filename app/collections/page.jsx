@@ -39,7 +39,7 @@ export default function Collections() {
   return (
     <div className="w-full" style={{ backgroundColor: '#F6F3EF' }}>
       {/* Hero Section */}
-      <section className="relative w-full h-[30vh] sm:h-[40vh] lg:h-[55vh] overflow-hidden">
+      <section className="relative w-full h-[30vh] sm:h-[40vh] lg:h-[50vh] overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{

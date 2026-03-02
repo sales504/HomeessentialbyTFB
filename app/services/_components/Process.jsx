@@ -32,7 +32,7 @@ const Process = () => {
               step: '03',
               title: 'Order Confirmation & Delivery',
               description:
-                'Once confirmed, we carefully pack and deliver your selected décor items to your doorstep.',
+                'Once confirmed, we carefully pack and deliver your selected decor items to your doorstep.',
             },
           ].map((item, index) => (
             <div key={index} className="text-center">
