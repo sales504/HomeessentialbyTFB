@@ -31,7 +31,7 @@ export default function Philosophy() {
         <div className="text-center md:text-left text-white max-w-2xl space-y-5 sm:space-y-6 md:space-y-7 lg:space-y-8 px-2 sm:px-0">
           <AnimateOnScroll animation="slideInLeft">
             <h2 className="font-americana text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl tracking-wider leading-tight">
-              Where design meets intention.
+              Where design meets intention
             </h2>
           </AnimateOnScroll>
           <AnimateOnScroll animation="slideInLeft" delay={200}>
@@ -41,9 +41,7 @@ export default function Philosophy() {
           </AnimateOnScroll>
           <AnimateOnScroll animation="fadeIn" delay={400}>
             <div className="pt-3 sm:pt-4 md:pt-5">
-              <PrimaryButton to="/contact" borderColor="cream">
-                Get In Touch
-              </PrimaryButton>
+              <PrimaryButton to="/contact">Get In Touch</PrimaryButton>
             </div>
           </AnimateOnScroll>
         </div>
