@@ -41,7 +41,9 @@ export default function Philosophy() {
           </AnimateOnScroll>
           <AnimateOnScroll animation="fadeIn" delay={400}>
             <div className="pt-3 sm:pt-4 md:pt-5">
-              <PrimaryButton to="/contact">Get In Touch</PrimaryButton>
+              <PrimaryButton to="/contact" borderColor="cream">
+                Get In Touch
+              </PrimaryButton>
             </div>
           </AnimateOnScroll>
         </div>
