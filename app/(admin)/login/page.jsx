@@ -64,12 +64,12 @@ export default function Login() {
   return (
     <div className="w-full min-h-screen" style={{ backgroundColor: '#F6F3EF' }}>
       {/* Hero Section */}
-      <section className="relative w-full h-[20vh] sm:h-[30vh] md:h-[40vh] overflow-hidden">
+      <section className="relative w-full h-[30vh] sm:h-[40vh] lg:h-[50vh] overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              'url("https://d33609liqwio9r.cloudfront.net/2026-02-15T13:46:19.107Z-elegant-modern-room-with-cozy-sofa-design-generated-by-ai.jpg")',
+              'url("https://d33609liqwio9r.cloudfront.net/2026-03-02T10:24:33.610Z-banner%20tfb.jpeg")',
           }}
         ></div>
         <div
